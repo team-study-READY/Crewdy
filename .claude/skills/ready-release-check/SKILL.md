@@ -26,7 +26,7 @@ gh pr list --state merged --base main --limit 200 --json number,title,body,label
 | --- | --- | --- | --- |
 | A | **반쯤 켜진 기능** | 포함 PR 본문 첫 줄 `Closes`/`Refs`. `Refs`만 들어간 이슈는 미완 기능이다 → 사용자에게 보이는 화면·API가 열려 있는지 본다. BE만 들어가고 FE 짝 이슈가 안 들어간 기능도 같다 | 사용자에게 보이면 막음 |
 | B | 범위 | 기획안 9장 Must 밖 기능, 16장 미정을 코드로 정한 것, 시연 기능이 `@Profile("!prod")` 밖에 있음 (D-009) | 막음 |
-| C | CI | `main` 최신 커밋의 `gh run list --branch main` ✅, DB 테스트 SKIPPED 없음 (SKIPPED는 통과 아님). 열린 high 이상 Dependabot 경고 `gh api repos/{owner}/{repo}/dependabot/alerts?state=open` → 조치 PR 또는 사유 | ❌·high 미조치면 막음 |
+| C | CI | `main` 최신 커밋의 `gh run list --branch main` ✅, DB 테스트 SKIPPED 없음 (SKIPPED는 통과 아님). 열린 Dependabot 보안 경고 `gh api repos/{owner}/{repo}/dependabot/alerts?state=open` (403이면 "미검증(권한)") → 심각도별로 목록만 | ❌·SKIPPED면 막음. 보안 경고를 막을지는 문서에 기준이 없어 ❓ QA 판단 |
 | D | 마이그레이션 | 범위 안 `db/migration` 파일 목록. 머지된 파일 수정 없음(`db-rules.sh`), PR마다 되돌리기 SQL이 적혀 있음 (기술스택 7장), 빈 DB 새 설치 + dev DB 재실행 up to date (ai-rules L3) | 되돌리기 없으면 막음 |
 | E | 배포 보안 | dev에서 `curl -sI <dev 주소>`로 CSP 헤더 (회고_교훈 2장), 운영 `/actuator`가 외부에서 막힘, 번들 비밀값 검사 통과, 운영 비밀값(GitHub Secrets·SSM)은 **설정됨 / 미설정**만 확인 (값을 읽지 않음) | 막음 |
 | F | 문서·계약 | 범위 안 Controller·DTO·`api.ts`·`types.ts`가 바뀌었으면 `ready-contract-checker`에 범위를 넘긴다. API·DB·권한이 바뀐 PR에 문서 수정이 같이 있는지 | ❌이면 막음 |
@@ -55,7 +55,7 @@ query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){
 # 릴리스 점검: <태그 후보> (YYYY-MM-DD) · 범위 <PREV>..<main 커밋>
 
 ## 판정: Go / 조건부 / No-go
-한 줄 이유 (A·B·C·D·E·F 중 막는 항목 1개 이상 → No-go, 사람 판단만 남음 → 조건부)
+한 줄 이유 (1장 표에서 「막음」이 된 항목이 하나라도 있으면 → No-go, 사람 판단만 남음 → 조건부, 모두 깨끗 → Go)
 
 ## 포함 PR
 | PR | 제목 | 이슈 | Closes/Refs | 마이그레이션 | 문서 |
@@ -82,6 +82,6 @@ PR 「AI 사용」/릴리스 기록용 한 줄: `| 날짜 | <태그> | ready-rel
 
 ## 지킬 것
 
-- **읽기만 한다.** `git tag`·`git push`·`gh release create`·배포 명령은 사람이 실행한다 (`.claude/settings.json`이 확인을 묻는다). 사람이 태그를 시켜도 판정이 No-go면 그 사실을 먼저 말한다.
+- **읽기만 한다.** `git tag`·`git push`·`gh release create`·배포 명령은 사람이 실행한다 (`.claude/settings.json`이 확인을 묻는다). 사람이 태그를 시켜도 **이 스킬은 실행하지 않고** 3장 태그 명령 초안만 준다. 판정이 No-go면 그 사실을 먼저 말한다.
 - 실행하지 못한 확인은 "미검증(이유)". dev 서버가 없거나 주소를 모르면 2장은 "QA 확인 필요"로 둔다.
 - 운영 서버·DB에 쓰기 요청을 보내지 않는다. `.env`·비밀값 내용을 읽지 않는다.

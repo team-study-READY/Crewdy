@@ -16,8 +16,8 @@ color: green
 
 ## 점검 항목 (개발규칙 1장 10개 + 회고 교훈)
 
-1. `academy_id`를 요청에서 받는 곳, 다른 학원 자원에 403을 주는 곳
-2. 학생용 응답 DTO에 `memberId`·실명·연락처·익명 매핑이 새는 곳 / `AliasResolver` 호출 위치
+1. 소속 확인 없이 경로의 `academyId`를 쓰는 곳, 요청 본문의 `academy_id`를 믿는 곳, 다른 학원 자원에 403을 주는 곳
+2. 학생용 응답 DTO에 `accountId`·`membershipId`·실명·연락처·익명 매핑이 새는 곳 / `AliasResolver` 호출 위치
 3. 다른 도메인의 Entity·Repository·Service 직접 import
 4. 상태를 바꾸는데 이력을 남기지 않는 곳, 덮어쓰는 UPDATE
 5. `now()` 직접 호출, 시간 조건 없는 전이

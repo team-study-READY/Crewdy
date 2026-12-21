@@ -21,7 +21,7 @@
 
 | 등급 | 대상 |
 | --- | --- |
-| **L3** | `db/migration`, 인증·토큰·`SecurityConfig`, 권한(역할·403), **익명 매핑·학생용 응답 DTO**, 학원 격리(`academy_id` 조건), 개인정보(실명·연락처·채팅 원문·파기), `.github/`, `.claude/settings.json` |
+| **L3** | `db/migration`, 인증·토큰·`SecurityConfig`, 권한(역할·403), **익명 매핑·학생용 응답 DTO**, 학원 격리(소속 확인 필터·`academy_id` 조건), 개인정보(실명·연락처·채팅 원문·파기), `.github/`, `.claude/settings.json` |
 | **L2** | Controller·DTO·ErrorCode, 상태 전이·이력, 배치, 멱등·잠금, 지표 SQL, FE `api.ts`·`queries.ts`·`types.ts` |
 | **L1** | 화면 한 곳의 문구·배치, README, 국소적인 일반 코드 |
 | **L0** | 오타·주석·링크 |
@@ -38,8 +38,8 @@
 | 마이그레이션 | 빈 DB 새 설치, 같은 DB 재실행(up to date), 머지된 파일 미수정 |
 | 인증 | 401(없음·만료·위조·`token_version` 불일치), 비밀번호 변경 후 이전 토큰 401 |
 | 권한 | 역할별 허용·거부가 기획안 8장 표와 같은지 |
-| 익명·개인정보 | 학생 역할 응답 JSON에 `memberId`·실명·연락처 없음, 로그에 없음 |
-| 학원 격리 | 학원 B 토큰으로 A의 id → 404, A 데이터 변화 없음 |
+| 익명·개인정보 | 학생 역할 응답 JSON에 `accountId`·`membershipId`·실명·연락처 없음, 로그에 없음 |
+| 학원 격리 | 학원 B에만 소속된 계정으로 A 경로·A의 id → 404, A 데이터 변화 없음 |
 | CI·settings | 검사가 약해지지 않았는지 |
 
 ## 범위

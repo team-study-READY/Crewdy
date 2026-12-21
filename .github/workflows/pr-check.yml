@@ -59,11 +59,16 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
         run: |
-          # PR 본문 + 모든 커밋 메시지·작성자
-          text=$(gh pr view "$PR" --repo "$REPO" --json body,commits -q '
-            (.body // ""),
-            (.commits[] | (.messageHeadline // ""), (.messageBody // ""),
-              (.authors[]? | ((.name // "") + " <" + (.email // "") + ">")))')
+          # PR 본문 + 커밋 메시지·작성자.
+          # main에 이미 들어간 커밋(origin/main의 조상)은 force push 없이 고칠 수 없어 건너뛴다 (#46). 새 커밋은 모두 검사한다.
+          text=$(gh pr view "$PR" --repo "$REPO" --json body -q '.body // ""')
+          has_main=0; git rev-parse -q --verify origin/main >/dev/null && has_main=1
+          for c in $(gh pr view "$PR" --repo "$REPO" --json commits -q '.commits[].oid'); do
+            if [ $has_main -eq 1 ] && git merge-base --is-ancestor "$c" origin/main; then
+              echo "건너뜀 (이미 main에 있음): $c"; continue
+            fi
+            text+=$'\n'$(git log -1 --format='%B%n%an <%ae>%n%cn <%ce>' "$c")
+          done
           pattern='co-authored-by:.*(claude|anthropic)|noreply@anthropic\.com|generated with \[?claude'
           if printf '%s\n' "$text" | grep -Eiq "$pattern"; then
             printf '%s\n' "$text" | grep -Ein "$pattern" | head -5

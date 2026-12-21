@@ -1,6 +1,6 @@
 # AI 공용 규칙
 
-> 규칙의 원본은 `docs/설계/개발규칙.md`(코드)·`CONTRIBUTING.md`(협업)·`docs/설계/결정기록.md`(결정)이다. 이 파일은 AI에게만 해당하는 것만 적는다.
+> 규칙의 원본은 `docs/04-development/개발규칙.md`(코드)·`CONTRIBUTING.md`(협업)·`docs/04-development/결정기록.md`(결정)이다. 이 파일은 AI에게만 해당하는 것만 적는다.
 
 ## 작업 절차 — 분석 → 계획 → 승인 → 구현 → 검증 → 보고
 
@@ -44,7 +44,7 @@
 
 ## 에이전트·스킬
 
-공동 에이전트·스킬은 `.claude/agents/`·`.claude/skills/`(이름 `ready-`)에 있고, 무엇을 왜 두었는지는 [AI_에이전트.md](../../docs/설계/AI_에이전트.md)에 있다.
+공동 에이전트·스킬은 `.claude/agents/`·`.claude/skills/`(이름 `ready-`)에 있고, 무엇을 왜 두었는지는 [AI_에이전트.md](../../docs/04-development/AI_에이전트.md)에 있다.
 
 | 언제 | 무엇 |
 | --- | --- |

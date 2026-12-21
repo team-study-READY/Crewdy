@@ -6,4 +6,4 @@
 # /backend/**/moderation/             @인증담당
 # /.github/                           @형상관리
 # /.claude/settings.json              @형상관리
-# /docs/기획/                          @기획담당
+# /docs/02-planning/                          @기획담당

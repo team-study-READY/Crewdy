@@ -1,0 +1,61 @@
+# 라벨 정의. 반영 방법은 CONTRIBUTING.md 6장.
+# 영역 이름은 백엔드 패키지 이름과 같다 (docs/설계/기술스택.md 4장).
+
+# 종류
+- name: feature
+  color: "1d76db"
+  description: "기능 (feat)"
+- name: bug
+  color: "d73a4a"
+  description: "버그 (fix)"
+- name: decision
+  color: "fbca04"
+  description: "결정 필요 → 결정기록 D-번호"
+- name: chore
+  color: "cfd3d7"
+  description: "docs · chore · refactor · test"
+
+# 쪽
+- name: "side:fe"
+  color: "bfdadc"
+  description: "frontend/"
+- name: "side:be"
+  color: "bfdadc"
+  description: "backend/"
+- name: "side:docs"
+  color: "bfdadc"
+  description: "docs/"
+
+# 영역
+- name: "area:academy"
+  color: "c5def5"
+  description: "학원·강좌·초대 코드·상한 설정"
+- name: "area:member"
+  color: "c5def5"
+  description: "계정·역할·목표"
+- name: "area:study"
+  color: "c5def5"
+  description: "그룹 개설·참여·기간·해산"
+- name: "area:chat"
+  color: "c5def5"
+  description: "익명 채팅·연락처 필터"
+- name: "area:certification"
+  color: "c5def5"
+  description: "공부 인증·점수"
+- name: "area:question"
+  color: "c5def5"
+  description: "익명 수업 질문"
+- name: "area:moderation"
+  color: "c5def5"
+  description: "신고·제재·익명 작성자 확인"
+- name: "area:report"
+  color: "c5def5"
+  description: "주간 리포트·대시보드·지표"
+- name: "area:notification"
+  color: "c5def5"
+  description: "푸시·공지"
+
+# 위험
+- name: "risk:L3"
+  color: "b60205"
+  description: "인증·권한·익명·격리·개인정보·마이그레이션·CI (ai-rules 작업 등급)"

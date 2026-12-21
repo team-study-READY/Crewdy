@@ -1,0 +1,54 @@
+# CodeRabbit 설정. AI 리뷰는 참고용이고 승인은 사람이 한다 (CONTRIBUTING 3장).
+# 스키마: https://coderabbit.ai/integrations/schema.v2.json
+language: "ko-KR"
+tone_instructions: "짧은 한국어 평서문. 근거 파일:줄과 기획안 장 번호·결정 번호(D-xxx)를 함께 적는다."
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches: ["main"]
+  path_filters:
+    - "!**/pnpm-lock.yaml"
+    - "!**/*.lock"
+    - "!**/gradle/wrapper/**"
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        규칙 원본은 docs/설계/개발규칙.md 1장 10개다. 특히 본다.
+        - 기획안(docs/기획) 9장 Must 밖 기능, 16장 미정 사항을 임의로 정한 코드.
+        - 비밀값, .env, 실제 개인정보. 예시 번호는 010-0000-0000.
+    - path: "backend/**"
+      instructions: |
+        - academy_id를 요청 본문·경로에서 받는 곳. 다른 학원 자원에 403을 주는 곳(404여야 함).
+        - 학생 역할 응답 DTO에 다른 학생의 memberId·실명·연락처가 있는 곳. AliasResolver를 moderation 밖에서 부르는 곳.
+        - 다른 도메인의 Entity·Repository·Service 직접 import (api 패키지만 허용).
+        - 상태를 바꾸면서 *_history에 기록하지 않는 곳, 이전 값을 덮어쓰는 UPDATE.
+        - LocalDateTime.now()·Instant.now() 직접 호출 (Clock 주입).
+        - 멱등 키나 UNIQUE 없이 INSERT하는 쓰기 API, 잠금 없이 세는 정원·방 개수.
+        - Controller의 try/catch, 400/409 혼용, 여러 거부 이유를 한 ErrorCode로 뭉친 곳.
+        - 로그에 토큰·비밀번호·실명·연락처·채팅 원문.
+        - 테스트: 다른 학원 404, 학생 응답 키, 경합, 시간 경계(00:00 KST), 이력 1행이 빠졌는지.
+    - path: "backend/src/main/resources/db/migration/**"
+      instructions: |
+        - 머지된 파일을 고치지 않았는가 (새 V번호만). 자식 테이블 FK가 (academy_id, parent_id) 복합인가.
+        - 상태 칸에 CHECK가 있는가. 개인정보 칸이 데이터 인벤토리(개발규칙 6장)에 있고 파기 가능하게 NULL 허용인가.
+    - path: "frontend/**"
+      instructions: |
+        - features 간 import, shared가 features를 import하는 곳.
+        - TanStack Query 키 팩토리를 쓰지 않는 조회, mutation 뒤 수동 재조회, 409 뒤 무효화 누락.
+        - VITE_* 에 비밀값. 토큰을 localStorage에 두는 곳.
+        - 되돌릴 수 없는 버튼(강퇴·위임·조기 종료·신고 처리)에 확인창이 없는 곳.
+        - "오늘"을 기기 시계로 계산하는 곳 (shared/lib/date.ts 사용).
+    - path: "docs/**"
+      instructions: |
+        사실 확인을 한다. 인용한 기획안 장·결정 번호가 실제로 있는가, 다른 문서와 숫자·결정이 어긋나지 않는가.
+    - path: ".github/**"
+      instructions: |
+        검사가 약해지지 않았는가 (permissions write-all, pull_request_target, 필수 job 이름 변경, 실패를 무시하는 || true).

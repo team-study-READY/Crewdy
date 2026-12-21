@@ -1,0 +1,40 @@
+# PR 규칙 검사: 제목 형식, 비밀값, 마이그레이션 규칙, 워크플로 권한.
+name: pr-check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-check:
+    name: pr-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: PR 제목 형식 (CONTRIBUTING 2장)
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(feat|fix|docs|refactor|test|chore|design)(\([a-z0-9,-]+\))?: .+'
+          if ! [[ "$TITLE" =~ $re ]]; then
+            echo "::error::PR 제목은 '종류(범위): 요약 (#이슈)' 형식이어야 합니다. 예: feat(be): 종료일 지난 그룹 자동 해산 (#12)"; exit 1
+          fi
+      - name: 본문에 이슈 연결 (Closes/Refs #n)
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if ! grep -Eqi '(closes|fixes|resolves|refs) #[0-9]+' <<< "$BODY"; then
+            echo "::warning::본문에 'Closes #번호' 또는 'Refs #번호'가 없습니다."
+          fi
+      - name: 비밀값·민감 파일
+        run: bash .github/scripts/secret-scan.sh "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
+      - name: DB·Flyway 규칙 (개발규칙 1-8)
+        run: bash .github/scripts/db-rules.sh "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
+      - name: 워크플로 권한 (최상위 permissions 필수, 전체 쓰기 권한 금지)
+        run: bash .github/scripts/workflow-permissions.sh

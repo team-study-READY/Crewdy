@@ -1,0 +1,9 @@
+# 리뷰 요청 자동 지정. 팀 역할이 정해지면(기획안 16장) 아이디를 채우고 주석을 푼다.
+# 마지막에 맞는 줄이 이긴다.
+# *                                   @team-study-READY/all
+# /backend/src/main/resources/db/     @DB담당
+# /backend/**/global/auth/            @인증담당
+# /backend/**/moderation/             @인증담당
+# /.github/                           @형상관리
+# /.claude/settings.json              @형상관리
+# /docs/기획/                          @기획담당

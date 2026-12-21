@@ -1,0 +1,43 @@
+# CLAUDE.md — READY에서 AI로 작업할 때
+
+학원 스터디 SaaS. 같은 학원 수강생끼리, 연락처 교환 없이, 정해진 기간 동안 공부만 같이 하는 스터디 공간.
+모노레포: `frontend/`(React 19 · TS · Vite · PWA), `backend/`(Java 21 · Spring Boot 4 · PostgreSQL · Redis), `docs/`.
+
+## 먼저 읽을 곳
+
+| 알고 싶은 것 | 파일 |
+| --- | --- |
+| 무엇을 왜 만드나, 기능·역할·정책 | `docs/기획/학원 스터디 SaaS 통합 기획안.md` (장 번호로 인용) |
+| 도구·버전·패키지 구조 | `docs/설계/기술스택.md` |
+| **코드 규칙 (꼭 기억할 10개)** | `docs/설계/개발규칙.md` |
+| 결정 번호 `D-xxx`, 지표 정의 | `docs/설계/결정기록.md` |
+| 이전 프로젝트에서 무엇이 깨졌나 | `docs/설계/회고_교훈.md` |
+| 브랜치·커밋·PR | `CONTRIBUTING.md` |
+
+## 규칙
+
+- 공통 AI 규칙: `.claude/rules/ai-rules.md` (작업 절차·작업 등급 L0~L3·범위), `.claude/rules/security.md`, `.claude/rules/verification.md`.
+- 기획안의 장 번호, 결정 번호, 테이블·API 이름은 문서 그대로 쓴다. 문서에 없으면 지어내지 않고 ❓로 표시해 묻는다.
+- 문서와 코드가 다르면 문서가 기준이다. 코드에 맞춰 문서를 몰래 고치지 않고 차이를 보고한다.
+- 기획안 9장 Must 밖의 기능, 16장 미정 사항을 임의로 정해 구현하지 않는다.
+
+## READY에서 특히 조심할 것
+
+1. **익명성:** 학생에게 가는 응답에 다른 학생의 `memberId`·실명·연락처가 없어야 한다. 익명 닉네임 ↔ 실제 계정 매핑은 `moderation`에서만 푼다. (개발규칙 1-2, D-004)
+2. **학원 격리:** `academy_id`는 토큰에서만. 다른 학원 자원은 404. (개발규칙 2장)
+3. **시간:** `LocalDateTime.now()` 금지, 주입한 `Clock`. 기준 `Asia/Seoul`. (D-007)
+4. **두 번 오는 요청:** 쓰기 API는 멱등. 정원·방 개수는 잠금 + 경합 테스트. (개발규칙 5장)
+5. **이력:** 상태를 바꾸면 `*_history`에 한 줄. 덮어쓰지 않는다. (D-002)
+
+## 명령 (스캐폴딩 후 채운다)
+
+| 어디서 | 명령 | 뜻 |
+| --- | --- | --- |
+| 루트 | `node scripts/check-docs.mjs` | 문서 상대 링크 검사 |
+| `backend/` | `./gradlew build` | 컴파일 + 테스트(ArchUnit 포함, Testcontainers는 Docker 필요) |
+| `frontend/` | `pnpm lint && pnpm tsc --noEmit && pnpm test && pnpm build` | CI와 같은 순서 |
+
+## 깃
+
+- 사용자가 시킬 때만 커밋·push·PR을 한다. `main`에 직접 커밋·push하지 않는다. force push 금지.
+- 커밋에 `Co-authored-by: Claude`나 "Generated with Claude Code"를 넣지 않는다 (AI는 도구, 책임은 사람).

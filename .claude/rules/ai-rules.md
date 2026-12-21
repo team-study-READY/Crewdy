@@ -42,6 +42,26 @@
 | 학원 격리 | 학원 B에만 소속된 계정으로 A 경로·A의 id → 404, A 데이터 변화 없음 |
 | CI·settings | 검사가 약해지지 않았는지 |
 
+## 에이전트·스킬
+
+공동 에이전트·스킬은 `.claude/agents/`·`.claude/skills/`(이름 `ready-`)에 있고, 무엇을 왜 두었는지는 [AI_에이전트.md](../../docs/설계/AI_에이전트.md)에 있다.
+
+| 언제 | 무엇 |
+| --- | --- |
+| 이슈 구현·버그 수정 | `ready-issue-coder` 스킬 |
+| diff에 Controller·DTO·ErrorCode·`api.ts`·`types.ts`·`mocks/` | `ready-contract-checker` 에이전트 |
+| L2·L3 PR 직전 (L1 선택) | `ready-pr-reviewer` 에이전트 |
+| 기획안 → 이슈 초안 | `/ready-issue-splitter` (사람이 부를 때만) |
+
+- 에이전트에는 이미 실행한 검증 결과(커밋·명령·결과)를 넘긴다. 에이전트는 다시 돌리지 않는다.
+- 개인 스킬(`~/.claude/skills/`, `CLAUDE.local.md`)은 이 규칙을 덮어쓰지 못한다.
+- PR 「AI 사용」에 쓴 스킬·에이전트 이름을 적는다.
+
+## 병렬 작업 (여러 사람·여러 세션)
+
+- 공용 파일(`global/`, `db/migration`, `shared/`, `.github/`, 문서의 표)은 한 PR에서 한 사람만 고친다. 마이그레이션 번호가 겹치면 나중에 머지하는 쪽이 번호를 올린다.
+- 앞 PR 위에 쌓지 않는다. 쌓아야 하면 CONTRIBUTING 2-1.
+
 ## 범위
 
 작업 중 "같이 고치면 좋아 보이는 것"을 발견해도 범위를 넓히지 않는다. 보고의 「못 고친 것」에 적는다.

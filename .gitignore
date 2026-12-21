@@ -31,3 +31,6 @@ out/
 
 # Claude 개인 설정 (팀 공통은 .claude/settings.json)
 .claude/settings.local.json
+
+# Claude 개인 지시 (팀 공통은 CLAUDE.md)
+CLAUDE.local.md

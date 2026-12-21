@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# PR에서 새로 들어오는 비밀값·민감 파일을 막는다.
+# 사용: bash .github/scripts/secret-scan.sh <base-sha> <head-sha>
+# 대표적인 형태만 본다. 통과해도 "비밀값 없음"이 보장되지는 않는다.
+set -uo pipefail
+BASE="$1"; HEAD="$2"; fail=0
+
+files=$(git diff --name-only --diff-filter=AM "$BASE...$HEAD")
+
+# 1) 올리면 안 되는 파일
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  name=$(basename "$f")
+  case "$name" in
+    .env.example|.env.*.example) ;;
+    .env|.env.*|*.pem|*.key|*.p12|*.pfx|*.jks|id_rsa|id_rsa.*|id_ed25519|id_ed25519.*|*firebase-adminsdk*.json|service-account*.json)
+      echo "::error file=$f::비밀값이 담길 수 있는 파일입니다. 커밋에서 빼고 .gitignore를 확인하세요."; fail=1 ;;
+  esac
+done <<< "$files"
+
+# 2) 추가된 줄의 비밀값 형태 (AWS · GitHub · Slack · Anthropic · 개인키 · JWT 서명키 하드코딩). Firebase 웹 apiKey는 공개 값이라 보지 않는다
+patterns='-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,}|xox[abprs]-[A-Za-z0-9-]{10,}|sk-ant-[A-Za-z0-9_-]{20,}|(jwt|JWT)[_.-]?(secret|SECRET)[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9+/=_-]{16,}'
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  [ "$f" = ".github/scripts/secret-scan.sh" ] && continue
+  hits=$(git diff -U0 "$BASE...$HEAD" -- "$f" | grep -E '^\+[^+]' | grep -Ec -- "$patterns" || true)
+  if [ "${hits:-0}" -gt 0 ]; then
+    echo "::error file=$f::비밀키·토큰 형태의 값이 추가되었습니다 (${hits}줄). 값을 지우고, 이미 push했다면 그 키를 폐기하세요."; fail=1
+  fi
+done <<< "$files"
+
+[ "$fail" -eq 0 ] && echo "비밀값 검사 통과"
+exit "$fail"

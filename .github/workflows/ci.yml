@@ -60,7 +60,19 @@ jobs:
       - if: steps.detect.outputs.exists == 'true'
         run: pnpm install --frozen-lockfile
       - if: steps.detect.outputs.exists == 'true'
-        run: pnpm lint
+        run: pnpm lint   # 루트 스크립트: pnpm -r lint (앱·사이트·ui)
+      - if: steps.detect.outputs.exists == 'true'
+        name: workspace 패키지마다 lint·typecheck·test·build 스크립트 확인
+        # pnpm -r 은 스크립트가 없는 패키지를 조용히 건너뛴다. 빠지면 검사가 사라진 채 초록이 되므로 여기서 막는다.
+        run: |
+          fail=0
+          for p in apps/*/package.json packages/*/package.json; do
+            [ -f "$p" ] || continue
+            for s in lint typecheck test build; do
+              node -e "process.exit(require('./$p').scripts?.['$s'] ? 0 : 1)" || { echo "::error::$p 에 '$s' 스크립트가 없습니다"; fail=1; }
+            done
+          done
+          exit $fail
       - if: steps.detect.outputs.exists == 'true'
         run: pnpm typecheck   # 루트 스크립트: pnpm -r typecheck (앱·사이트·ui 모두 tsc --noEmit)
       - if: steps.detect.outputs.exists == 'true'
@@ -83,8 +95,11 @@ jobs:
         name: 빌드 산출물 비밀값 검사 (개발규칙 1-10, D-009)
         working-directory: .
         run: |
-          bash .github/scripts/bundle-secret-check.sh frontend/apps/app/dist
-          bash .github/scripts/bundle-secret-check.sh frontend/apps/site/out
+          # 빌드 뒤인데 산출물 폴더가 없으면 검사가 조용히 빠지므로 실패시킨다 (site는 output: 'export' 누락 시 out/이 없다).
+          for d in frontend/apps/app/dist frontend/apps/site/out; do
+            [ -d "$d" ] || { echo "::error::$d 없음 — 빌드 경로 또는 Next.js output: 'export' 확인"; exit 1; }
+            bash .github/scripts/bundle-secret-check.sh "$d"
+          done
 
   backend:
     name: backend

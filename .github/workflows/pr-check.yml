@@ -58,12 +58,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          # PR 본문 + 모든 커밋 메시지·작성자
-          text=$(gh pr view "$PR" --repo "$REPO" --json body,commits -q '
-            (.body // ""),
-            (.commits[] | (.messageHeadline // ""), (.messageBody // ""),
-              (.authors[]? | ((.name // "") + " <" + (.email // "") + ">")))')
+          # PR 본문 + 커밋 메시지·작성자.
+          # main에 이미 들어간 커밋(origin/main의 조상)은 force push 없이 고칠 수 없어 건너뛴다 (#46). 새 커밋은 모두 검사한다.
+          # 실패하면 대입이 실패해 단계도 실패한다 (fail-closed).
+          text=$(gh pr view "$PR" --repo "$REPO" --json body -q '.body // ""')
+          not=()
+          if git rev-parse -q --verify origin/main >/dev/null; then not=(--not origin/main)
+          else echo "::notice::origin/main 없음 — 건너뛰지 않고 모든 커밋을 검사"; fi
+          echo "검사할 커밋: $(git rev-list --count "$BASE_SHA..$HEAD_SHA" "${not[@]}") / PR 범위 $(git rev-list --count "$BASE_SHA..$HEAD_SHA")"
+          text+=$'\n'$(git log --format='%B%n%an <%ae>%n%cn <%ce>' "$BASE_SHA..$HEAD_SHA" "${not[@]}")
           pattern='co-authored-by:.*(claude|anthropic)|noreply@anthropic\.com|generated with \[?claude'
           if printf '%s\n' "$text" | grep -Eiq "$pattern"; then
             printf '%s\n' "$text" | grep -Ein "$pattern" | head -5

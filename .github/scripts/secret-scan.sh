@@ -37,7 +37,7 @@ while IFS= read -r f; do
   esac
   bad=$(git diff -U0 "$BASE...$HEAD" -- "$f" | grep -E '^\+[^+]' \
         | grep -Ei '(password|secret|api[-_]?key|private[-_]?key)[a-z_-]*[[:space:]]*[:=][[:space:]]*[^[:space:]]' \
-        | grep -Ev '[:=][[:space:]]*["'"'"']?\$\{' || true)
+        | grep -Ev '[:=][[:space:]]*["'"'"']?\$\{[A-Za-z0-9_.]+\}["'"'"']?[[:space:]]*(#.*)?$' || true)
   if [ -n "$bad" ]; then
     echo "::error file=$f::비밀번호·키를 설정 파일에 직접 적었습니다. \${환경변수}로 바꾸세요."; fail=1
   fi

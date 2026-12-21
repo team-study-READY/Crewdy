@@ -44,7 +44,7 @@ jobs:
         run: |
           fail=0
           re='^(feat|fix|docs|refactor|test|chore|design)/[0-9]+-[a-z0-9-]+$'
-          if ! [[ "$HEAD_REF" =~ $re ]]; then
+          if ! [[ "$HEAD_REF" =~ $re ]] && [[ "$HEAD_REF" != revert-* ]]; then
             echo "::error::브랜치 이름은 '종류/이슈번호-영문-요약' 형식이어야 합니다. 예: feat/12-group-auto-close. 현재: $HEAD_REF"; fail=1
           fi
           # HTML 주석 안의 참조는 화면에 안 보이므로 지우고 본다
@@ -78,14 +78,14 @@ jobs:
         run: |
           files=$(git diff --name-only "$BASE_SHA...$HEAD_SHA")
           has() { printf '%s\n' "$files" | grep -Eq "$1"; }
-          docs=0; has '^docs/(03-design|04-development)/' && docs=1
+          docs=0; has '^docs/04-development/' && docs=1
           if has '^backend/src/main/resources/db/migration/' && [ $docs -eq 0 ]; then
-            echo "::error::마이그레이션이 바뀌었는데 같은 PR에 설계 문서(docs/03-design·04-development) 변경이 없습니다."; exit 1
+            echo "::error::마이그레이션이 바뀌었는데 같은 PR에 docs/04-development 문서 변경이 없습니다 (CONTRIBUTING 3장)."; exit 1
           fi
           if has '^backend/src/main/java/.*(Controller\.java|/dto/|ErrorCode\.java)' && [ $docs -eq 0 ]; then
             echo "::warning::Controller·DTO·ErrorCode가 바뀌었는데 문서 변경이 없습니다. 요청·응답이 달라졌다면 문서도 고치세요."
           fi
-          echo "문서 동기화 검사 끝
+          echo "문서 동기화 검사 끝"
       - name: 비밀값·민감 파일
         run: bash .github/scripts/secret-scan.sh "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
       - name: DB·Flyway 규칙 (개발규칙 1-8)

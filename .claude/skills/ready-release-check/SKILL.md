@@ -5,7 +5,7 @@ description: READY 마일스톤 릴리스 전에 develop → main 릴리스 PR�
 
 # READY 릴리스 점검 (develop → main → 운영 태그)
 
-기능 PR은 `develop`에 Squash로 들어가 dev 서버에 배포되고, 마일스톤이 끝나면 **`develop` → `main` 릴리스 PR**(Merge commit)을 머지한 뒤 **`v*` 태그로 운영 배포**한다 (D-014, CONTRIBUTING 2-2, 기술스택 7장). 이 스킬은 "이번 `develop`을 운영에 올려도 되는가"를 본다. Go/No-go 판단과 릴리스 PR 승인은 QA, 릴리스 PR 생성·태그·배포는 DevOps·릴리스 담당이 한다 (기술스택 1장). 이 스킬은 근거만 모은다.
+기능 PR은 `develop`에 Squash로 들어가 dev 서버에 배포되고, 마일스톤이 끝나면 **`develop` → `main` 릴리스 PR**(Merge commit)을 머지한 뒤 **`v*` 태그로 운영 배포**한다 (D-014, CONTRIBUTING 2-2, 기술스택 7장). 이 스킬은 "이번 `develop`을 운영에 올려도 되는가"를 본다. Go/No-go 판단은 QA(PR 코멘트), 릴리스 PR 승인은 CONTRIBUTING 7장 「자기 작업은 자기가 승인하지 않는다」, 릴리스 PR 생성·태그·배포는 형상관리자가 한다. 이 스킬은 근거만 모은다.
 
 ❓ 태그 이름 형식(예: `v0.1.0`)과 운영 배포 워크플로는 아직 문서에 없다. 없으면 "미정"으로 보고하고 지어내지 않는다.
 

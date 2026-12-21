@@ -56,7 +56,11 @@
       "PowerShell(gh api *-X DELETE*)",
       "PowerShell(gh api *-XDELETE*)",
       "PowerShell(gh api *--method DELETE*)",
-      "PowerShell(gh api *--method=DELETE*)"
+      "PowerShell(gh api *--method=DELETE*)",
+      "Bash(gh pr review *--approve*)",
+      "PowerShell(gh pr review *--approve*)",
+      "Bash(gh pr review * -a*)",
+      "PowerShell(gh pr review * -a*)"
     ],
     "ask": [
       "Bash(git push*)",
@@ -122,7 +126,19 @@
       "PowerShell(gh api graphql *mutation*)",
       "PowerShell(gh repo edit*)",
       "PowerShell(gh repo rename*)",
-      "PowerShell(gh workflow*)"
+      "PowerShell(gh workflow*)",
+      "Bash(gh api * -f *)",
+      "PowerShell(gh api * -f *)",
+      "Bash(gh api * -F *)",
+      "PowerShell(gh api * -F *)",
+      "Bash(gh api *--field*)",
+      "PowerShell(gh api *--field*)",
+      "Bash(gh api *--raw-field*)",
+      "PowerShell(gh api *--raw-field*)",
+      "Bash(gh api *--input*)",
+      "PowerShell(gh api *--input*)",
+      "Bash(gh api graphql*)",
+      "PowerShell(gh api graphql*)"
     ]
   }
 }

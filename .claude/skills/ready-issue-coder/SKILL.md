@@ -58,7 +58,7 @@ L2·L3는 아래 표, L1은 3~5줄, L0는 한 줄로 알리고 진행.
 - ❓ 결정 필요
 
 ## 브랜치 · 커밋 · PR (CONTRIBUTING)
-- 브랜치: feat/12-short-name (머지된 브랜치는 다시 쓰지 않음, 2-1)
+- 브랜치: `develop`에서 딴 feat/12-short-name, PR base `develop` (머지된 브랜치는 다시 쓰지 않음, 2-1)
 - PR 제목 = Squash 커밋 제목: feat(be): …
 - PR 본문: 템플릿 초안. 첫 줄 Closes #12(이슈 완료) 또는 Refs #12(일부). 「AI 사용」에 쓴 스킬·에이전트
 ```

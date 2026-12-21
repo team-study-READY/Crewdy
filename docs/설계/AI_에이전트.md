@@ -24,7 +24,7 @@
 | `ready-issue-coder` | 스킬 | "#12 구현해줘", 버그 | 분석 → 계획 → **승인 대기** → 구현 → 검증 → 보고. 버그는 재현 테스트부터 | 코드 |
 | `ready-issue-splitter` | 스킬 (사람이 `/ready-issue-splitter`로만) | 기획안 Must를 이슈로 나눌 때 | BE·FE 짝 이슈 초안, 순서표, 파일 겹침표 | 없음 (초안만) |
 
-흐름: `ready-issue-splitter`(초안) → 사람이 이슈 생성 → `ready-issue-coder` → `ready-contract-checker` → `ready-pr-reviewer` → PR → 리뷰어 승인 → Squash 머지.
+흐름: `ready-issue-splitter`(초안) → 사람이 이슈 생성 → `ready-issue-coder` → `ready-contract-checker` → `ready-pr-reviewer` → PR(`develop`) → 리뷰어 승인 → Squash 머지(dev 서버) → 마일스톤 끝에 `develop` → `main` 릴리스 PR.
 
 ## 3. 왜 이 넷인가 — 4팀 사용 기록
 

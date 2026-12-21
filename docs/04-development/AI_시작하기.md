@@ -26,7 +26,10 @@
 ## 2. 매번
 
 1. 작업 전 `develop`을 `git pull`. 공동 스킬이 바뀌었을 수 있으니 **받은 뒤에는 새 세션**을 연다.
-2. 브랜치는 `develop`에서 따고 PR도 `develop`으로 ([CONTRIBUTING](../../CONTRIBUTING.md) 2장).
+2. **이슈부터.** 이슈 없는 PR은 `pr-check`가 막는다.
+3. 브랜치는 `develop`에서 `종류/이슈번호-영문-요약`(예: `feat/12-group-auto-close`)으로 따고 PR도 `develop`으로. 본문 첫 줄 `Closes #12`(완료) 또는 `Refs #12`(일부) ([CONTRIBUTING](../../CONTRIBUTING.md) 2·3장).
+4. **머지는 승인 1명 + 대화 해결 + CI ✅.** 관리자도 예외 없다. 승인 뒤 새 커밋을 올리면 다시 승인받는다. 고치지 않은 지적을 해결 처리하지 않는다.
+5. `main` 머지·릴리스·태그는 형상관리자(김예린, 대행 양다연)만 한다. 형상관리자 작업은 PM이 승인한다 (CONTRIBUTING 7장).
 
 ## 3. 무엇을 언제 쓰나
 
@@ -40,8 +43,9 @@
 | 마일스톤 릴리스 전 | "릴리스 점검해줘" | `ready-release-check` — Go/No-go·릴리스 PR 본문 초안, 태그·머지는 사람 |
 
 - 스킬은 요청 내용을 보고 Claude가 고른다. 이름을 꼭 말하지 않아도 된다 (`ready-issue-splitter`만 `/` 명령으로).
-- **Claude가 묻는 것:** 커밋·push·PR·이슈 생성·태그·라벨. 매번 확인을 받는 게 정상이다.
-- **막혀 있는 것:** `.env`·키 파일 읽기, `develop`·`main` 직접 push, force push. 막혀서 일이 안 되면 설정을 풀지 말고 팀에 알린다.
+- **Claude가 묻는 것:** 커밋·push·PR·이슈 생성·수정·댓글·닫기, 태그·라벨, rebase, `gh api` 쓰기, 레포·워크플로 설정. 매번 확인을 받는 게 정상이다.
+- **막혀 있는 것:** `.env`·키·`secrets/` 읽기, `develop`·`main` 직접 push(`HEAD:main` 같은 우회 포함), force push, 레포·이슈·릴리스 삭제, 비밀값·변수 변경, `gh api` DELETE, PR 승인. 막혀서 일이 안 되면 설정을 풀지 말고 팀에 알린다.
+- **AI는 도구다:** 커밋·PR 본문에 AI 공동 작성자 표기(Claude 공동 작성자 줄, Claude Code로 만들었다는 꼬리말)를 넣지 않는다. 도구가 기본으로 붙이면 지운다 — `pr-check`가 막는다. `main` 머지는 PR 번호를 지정해 시켜도 사람이 한다 ([ai-rules](../../.claude/rules/ai-rules.md) 「main 머지와 승인」).
 - PR 본문 「AI 사용」 칸에 쓴 스킬·에이전트 이름을 적는다 ([AI_에이전트](AI_에이전트.md) 5장 — 석 달 미사용 공동 스킬 삭제의 근거).
 
 ## 4. 개인 스킬 (선택)

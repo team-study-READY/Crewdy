@@ -10,7 +10,8 @@
       "Read(./**/*.key)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
-      "Bash(git push origin main*)"
+      "Bash(git push origin main*)",
+      "Bash(git push origin develop*)"
     ],
     "ask": [
       "Bash(git push*)",

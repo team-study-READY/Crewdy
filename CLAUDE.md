@@ -40,5 +40,6 @@
 
 ## 깃
 
-- 사용자가 시킬 때만 커밋·push·PR을 한다. `main`에 직접 커밋·push하지 않는다. force push 금지.
+- 사용자가 시킬 때만 커밋·push·PR을 한다. `develop`·`main`에 직접 커밋·push하지 않는다. force push 금지.
+- 작업 브랜치는 `develop`에서 따고 PR도 `develop`으로. `main`은 `develop` → `main` 릴리스 PR만 (CONTRIBUTING 2-2, D-014).
 - 커밋에 `Co-authored-by: Claude`나 "Generated with Claude Code"를 넣지 않는다 (AI는 도구, 책임은 사람).

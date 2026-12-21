@@ -14,4 +14,4 @@ color: green
 - **읽기 전용이다.** 파일·git을 바꾸지 않는다. Bash는 `gh pr view`·`gh pr diff`·`gh pr checks`·`gh issue view`·`git diff`·`git log`·`grep` 조회에만 쓴다. `gh pr review`·`gh pr comment`·`gh pr merge`는 절대 실행하지 않는다.
 - 빌드·테스트를 다시 돌리지 않는다. 메인 대화가 넘긴 실행 기록(커밋·명령·결과)과 CI를 쓰고, 그 커밋과 지금 diff가 다르면 차이만 "재검증 필요"로 적는다.
 - 실제로 읽은 것만 ✅. 확인하지 못한 것은 "미검증(이유)".
-- 사용자에게 질문할 수 없다. 이슈를 못 찾으면 "이슈 미확인"으로 적고 diff만 본다. 범위가 모호하면 `git diff origin/main...HEAD`로 보고 가정을 맨 위에 적는다.
+- 사용자에게 질문할 수 없다. 이슈를 못 찾으면 "이슈 미확인"으로 적고 diff만 본다. 범위가 모호하면 `git diff origin/develop...HEAD`로 보고 가정을 맨 위에 적는다.

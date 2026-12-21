@@ -44,6 +44,9 @@ while IFS= read -r f; do
   if grep -Eq 'ddl-auto' "$f" && grep -E 'ddl-auto' "$f" | grep -Evq 'ddl-auto[[:space:]]*[:=][[:space:]]*validate[[:space:]]*(#.*)?$'; then
     err "$f" "spring.jpa.hibernate.ddl-auto는 validate만 씁니다."
   fi
+  if grep -Eq '^[[:space:]]*mode[[:space:]]*:[[:space:]]*(always|embedded)\b|sql\.init\.mode[[:space:]]*=[[:space:]]*(always|embedded)' "$f"; then
+    err "$f" "spring.sql.init.mode는 never여야 합니다 (schema.sql·data.sql 자동 실행 금지)."
+  fi
 done < <(git ls-files "${RES}application*.yml" "${RES}application*.yaml" "${RES}application*.properties")
 
 [ "$fail" -eq 0 ] && echo "DB 규칙 검사 통과"

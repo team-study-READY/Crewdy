@@ -18,9 +18,9 @@
 
 1. **Claude Code 준비:** Claude 데스크톱 앱의 Code 탭을 쓰거나, 터미널 CLI를 설치한다 (Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`).
 2. **GitHub CLI 로그인:** 스킬이 PR·이슈를 `gh`로 읽는다. `gh auth login`
-3. **레포 받기:** `git clone https://github.com/team-study-READY/readyready.git` (기본 브랜치 `develop`)
+3. **레포 받기:** `git clone https://github.com/team-study-READY/Crewdy.git` (기본 브랜치 `develop`)
    - 이미 받아 둔 사람: `git fetch --prune` → `git switch develop` → `git pull`
-4. **Claude Code로 `readyready` 폴더 열기:** "이 폴더를 신뢰할까요?"에 허용해야 `.claude/settings.json`이 적용된다.
+4. **Claude Code로 `Crewdy` 폴더 열기:** "이 폴더를 신뢰할까요?"에 허용해야 `.claude/settings.json`이 적용된다.
 5. **확인:** 입력창에 `/`를 쳐서 `ready-`로 시작하는 스킬이 보이면 된다.
 
 ## 2. 매번

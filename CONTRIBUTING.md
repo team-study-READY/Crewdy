@@ -86,7 +86,7 @@ PY
 ## 7. 처음 받았을 때
 
 ```bash
-git clone https://github.com/team-study-READY/readyready.git && cd readyready
+git clone https://github.com/team-study-READY/Crewdy.git && cd Crewdy
 git config core.quotepath false      # 한글 파일 이름
 node scripts/check-docs.mjs          # 문서 링크 검사
 ```

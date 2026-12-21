@@ -34,7 +34,7 @@ gh pr list --state merged --base develop --limit 200 --json number,title,body,la
 | H | 롤백 준비 | 직전 운영 Docker 이미지 태그, 최근 RDS 스냅샷 시각, 출시 전 롤백 리허설 1회 여부 (기술스택 7장) | 첫 출시는 리허설 없으면 막음 |
 
 ```bash
-gh api graphql -F owner=team-study-READY -F repo=readyready -F n=<PR> -f query='
+gh api graphql -F owner=team-study-READY -F repo=Crewdy -F n=<PR> -f query='
 query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$n){
   reviewThreads(first:100){nodes{isResolved path comments(first:1){nodes{author{login} body}}}}}}}'
 ```

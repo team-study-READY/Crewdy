@@ -2,7 +2,7 @@
 
 같은 학원 수강생끼리, 연락처 교환 없이, 정해진 기간 동안 공부만 같이 하는 스터디 공간.
 
-> **지금 단계:** 기획·설계 문서와 협업 규칙까지. 앱 코드는 스캐폴딩 전이고, 그 전에 정할 것은 [`decision` 이슈](https://github.com/team-study-READY/readyready/issues?q=is%3Aissue+is%3Aopen+label%3Adecision)에 있다. 마지막 릴리스: `main` ← `chore(release): 개발 기반 v0.1.0`.
+> **지금 단계:** 기획·설계 문서와 협업 규칙까지. 앱 코드는 스캐폴딩 전이고, 그 전에 정할 것은 [`decision` 이슈](https://github.com/team-study-READY/Crewdy/issues?q=is%3Aissue+is%3Aopen+label%3Adecision)에 있다. 마지막 릴리스: `main` ← `chore(release): 개발 기반 v0.1.0`.
 
 | 폴더 | 내용 |
 | --- | --- |

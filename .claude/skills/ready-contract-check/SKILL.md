@@ -17,7 +17,7 @@ description: READY의 API 계약을 대조한다. 백엔드 Controller·DTO·Err
 | 백엔드 | Controller 매핑(클래스 `@RequestMapping` + 메서드), 요청·응답 DTO(역할별 DTO 포함), `ErrorCode`, 전역 예외 처리기 |
 | 프론트 | `features/*/api.ts`의 경로·메서드·보내는 필드, `features/*/types.ts`, `mocks/`, 화면이 읽는 응답 필드 |
 
-범위를 받는다: 전체 / 도메인 / 브랜치·PR. 브랜치·PR이면 `git diff origin/main...HEAD --name-only`로 위 파일만 먼저 추린다. 범위가 넓으면 백엔드·프론트를 하위 에이전트 둘로 나눠 읽고 합친다.
+범위를 받는다: 전체 / 도메인 / 브랜치·PR. 브랜치·PR이면 `git diff origin/develop...HEAD --name-only`로 위 파일만 먼저 추린다. 범위가 넓으면 백엔드·프론트를 하위 에이전트 둘로 나눠 읽고 합친다.
 
 ## 확인 항목
 

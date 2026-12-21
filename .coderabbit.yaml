@@ -13,7 +13,7 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
-    base_branches: ["main"]
+    base_branches: ["develop"]   # 기능 PR만. 릴리스 PR(develop → main)은 이미 리뷰된 묶음
   path_filters:
     - "!**/pnpm-lock.yaml"
     - "!**/*.lock"

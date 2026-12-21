@@ -50,6 +50,7 @@ PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **P
 | 머지 | **Merge commit** (규칙으로 고정). Squash하면 다음 릴리스 PR이 충돌한다 (1팀 TS-01). 머지해도 `develop`은 지워지지 않는다(기본 브랜치) |
 | 그 뒤 | `main`에 `v*` 태그 → 운영 배포 (기술스택 7장) |
 | 역머지 | **하지 않는다** (`main` → `develop` PR 없음). 릴리스가 Merge commit이라 `develop`의 커밋은 이미 모두 `main`에 있고, `main`에만 있는 것은 릴리스 머지 커밋뿐이다. 역머지를 Squash하면 릴리스마다 빈 커밋만 쌓인다 (첫 릴리스 뒤 #12) |
+| 릴리스 PR은 늘 열어 둔다 | 릴리스 PR을 머지하면 DevOps·릴리스 담당이 바로 다음 `develop` → `main` PR을 **Draft**로 연다 (제목 `chore(release): <다음 마일스톤> (진행 중)`). `develop`에 PR이 머지될 때마다 GitHub가 띄우는 「develop had recent pushes · Compare & pull request」 안내는 `develop`에서 열린 PR이 있으면 뜨지 않고, Draft PR이 다음 릴리스에 들어갈 목록 역할도 한다. 마일스톤이 끝나면 제목을 고치고 **Ready for review**로 바꾼 뒤 `ready-release-check` |
 | 급한 수정 | 따로 `main`에서 따지 않는다. `fix/*`를 `develop`에 머지한 뒤 마일스톤 밖 릴리스 PR을 연다. 그사이 `develop`에 들어간 미완 기능이 같이 나가지 않는지 `ready-release-check` 「반쯤 켜진 기능」으로 본다 |
 
 ## 3. PR
@@ -86,7 +87,7 @@ PY
 ## 7. 처음 받았을 때
 
 ```bash
-git clone https://github.com/team-study-READY/readyready.git && cd readyready
+git clone https://github.com/team-study-READY/Crewdy.git && cd Crewdy
 git config core.quotepath false      # 한글 파일 이름
 node scripts/check-docs.mjs          # 문서 링크 검사
 ```

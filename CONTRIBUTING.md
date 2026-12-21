@@ -49,6 +49,7 @@ PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **P
 | PR | head `develop` → base `main`, 제목 `chore(release): <마일스톤> v0.x.y`, 본문에 포함 PR 목록. **이슈를 닫는 `Closes`는 쓰지 않는다** (이슈는 `develop` 머지 때 이미 닫힘) |
 | 머지 | **Merge commit** (규칙으로 고정). Squash하면 다음 릴리스 PR이 충돌한다 (1팀 TS-01). 머지해도 `develop`은 지워지지 않는다(기본 브랜치) |
 | 그 뒤 | `main`에 `v*` 태그 → 운영 배포 (기술스택 7장) |
+| 역머지 | **하지 않는다** (`main` → `develop` PR 없음). 릴리스가 Merge commit이라 `develop`의 커밋은 이미 모두 `main`에 있고, `main`에만 있는 것은 릴리스 머지 커밋뿐이다. 역머지를 Squash하면 릴리스마다 빈 커밋만 쌓인다 (첫 릴리스 뒤 #12) |
 | 급한 수정 | 따로 `main`에서 따지 않는다. `fix/*`를 `develop`에 머지한 뒤 마일스톤 밖 릴리스 PR을 연다. 그사이 `develop`에 들어간 미완 기능이 같이 나가지 않는지 `ready-release-check` 「반쯤 켜진 기능」으로 본다 |
 
 ## 3. PR

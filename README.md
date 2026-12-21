@@ -4,9 +4,7 @@
 
 | 폴더 | 내용 |
 | --- | --- |
-| [docs/기획](docs/기획) | 기획안, 요구사항, 운영 정책 |
-| [docs/설계](docs/설계) | [기술 스택](docs/설계/기술스택.md), [아키텍처](docs/설계/아키텍처.html), [개발 규칙](docs/설계/개발규칙.md), [결정 기록](docs/설계/결정기록.md), [회고 교훈](docs/설계/회고_교훈.md), ERD, API 명세 |
-| [docs/기록](docs/기록) | [트러블슈팅](docs/기록/트러블슈팅.md) |
+| [docs](docs/README.md) | 문서 목차: 개요 · 기획 · 설계 · 개발 |
 | [frontend](frontend) | 앱: React 19 · TypeScript · Vite · PWA / 공개 사이트: Next.js (정적) |
 | [backend](backend) | Java 21 · Spring Boot 4 · PostgreSQL · Redis |
 
@@ -18,12 +16,4 @@
 
 ## 팀
 
-모든 팀원이 기능 개발에 참여하고, 직군은 그 위에 얹는 책임 영역이다. 기술 영역별 담당은 [기술 스택 1장](docs/설계/기술스택.md#1-직군과-기술-담당) 참고.
-
-| 이름 | 직군 |
-| --- | --- |
-| 최은정 | PM |
-| 신아림 | 그로스 마케터 |
-| 양다연 | QA 엔지니어 |
-| 김예린 | DevOps·릴리즈 매니저 |
-| 류다연 | 데이터·VoC |
+[팀 소개](docs/01-overview/팀소개.md)

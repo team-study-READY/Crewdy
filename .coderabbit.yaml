@@ -21,8 +21,8 @@ reviews:
   path_instructions:
     - path: "**/*"
       instructions: |
-        규칙 원본은 docs/설계/개발규칙.md 1장 10개다. 특히 본다.
-        - 기획안(docs/기획) 9장 Must 밖 기능, 16장 미정 사항을 임의로 정한 코드.
+        규칙 원본은 docs/04-development/개발규칙.md 1장 10개다. 특히 본다.
+        - 기획안(docs/02-planning) 9장 Must 밖 기능, 16장 미정 사항을 임의로 정한 코드.
         - 비밀값, .env, 실제 개인정보. 예시 번호는 010-0000-0000.
     - path: "backend/**"
       instructions: |

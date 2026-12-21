@@ -1,5 +1,5 @@
 # 라벨 정의. 반영 방법은 CONTRIBUTING.md 6장.
-# 영역 이름은 백엔드 패키지 이름과 같다 (docs/설계/기술스택.md 4장).
+# 영역 이름은 백엔드 패키지 이름과 같다 (docs/01-overview/기술스택.md 4장).
 
 # 종류
 - name: feature

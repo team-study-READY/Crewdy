@@ -49,7 +49,7 @@ function anchorsOf(file) {
 }
 
 // 결정기록에 정의된 D-번호
-const decisionFile = join(root, 'docs/설계/결정기록.md');
+const decisionFile = join(root, 'docs/04-development/결정기록.md');
 const decisions = existsSync(decisionFile)
   ? new Set([...readFileSync(decisionFile, 'utf8').matchAll(/^\|\s*(D-\d{3})\s*\|/gm)].map((m) => m[1]))
   : new Set();

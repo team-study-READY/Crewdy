@@ -53,7 +53,7 @@ jobs:
           fi
           exit $fail
       - name: AI 공동 작성자 표기 (ai-rules 「AI는 도구다」)
-        if: github.event.pull_request.base.ref != 'main'
+        # 릴리스 PR(base main)도 검사한다: 그 본문이 main 머지 커밋 메시지가 된다 (#46)
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}

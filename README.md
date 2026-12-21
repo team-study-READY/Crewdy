@@ -2,7 +2,7 @@
 
 같은 학원 수강생끼리, 연락처 교환 없이, 정해진 기간 동안 공부만 같이 하는 스터디 공간.
 
-> **지금 단계:** 기획·설계 문서와 협업 규칙까지. 앱 코드는 스캐폴딩 전이고, 그 전에 정할 것은 [`decision` 이슈](https://github.com/team-study-READY/readyready/issues?q=is%3Aissue+is%3Aopen+label%3Adecision)에 있다. 마지막 릴리스: `main` ← `chore(release): 개발 기반 v0.1.0`.
+> **지금 단계:** 기획·설계 문서와 협업 규칙까지. 앱 코드는 스캐폴딩 전이고, 그 전에 정할 것은 [`decision` 이슈](https://github.com/team-study-READY/Crewdy/issues?q=is%3Aissue+is%3Aopen+label%3Adecision)에 있다. 마지막 릴리스: `main` ← `chore(release): 개발 기반 v0.1.0`.
 
 | 폴더 | 내용 |
 | --- | --- |
@@ -28,7 +28,7 @@
 
 - 기본 브랜치는 `develop`, `main`은 운영 배포본. 둘 다 보호 브랜치이고 직접 push하지 않는다 (D-014).
 - 브랜치·커밋·PR·릴리스 규칙: [CONTRIBUTING.md](CONTRIBUTING.md)
-- AI(Claude Code)로 작업할 때: [CLAUDE.md](CLAUDE.md), [.claude/rules](.claude/rules), [AI_에이전트](docs/04-development/AI_에이전트.md)
+- AI(Claude Code)로 작업할 때: [CLAUDE.md](CLAUDE.md), [.claude/rules](.claude/rules), [AI_시작하기](docs/04-development/AI_시작하기.md), [AI_에이전트](docs/04-development/AI_에이전트.md)
 - 문서 검사: `node scripts/check-docs.mjs` (CI `docs` job과 같음)
 
 ## 팀

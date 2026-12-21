@@ -23,7 +23,7 @@
 | `ready-contract-checker` → `ready-contract-check` | 에이전트 + 스킬 | diff에 Controller·DTO·ErrorCode·`api.ts`·`types.ts`·`mocks/` | BE ↔ FE (명세가 생기면 명세까지) 대조, 학생 응답 금지 키 | 없음 |
 | `ready-issue-coder` | 스킬 | "#12 구현해줘", 버그 | 분석 → 계획 → **승인 대기** → 구현 → 검증 → 보고. 버그는 재현 테스트부터 | 코드 |
 | `ready-issue-splitter` | 스킬 (사람이 `/ready-issue-splitter`로만) | 기획안 Must를 이슈로 나눌 때 | BE·FE 짝 이슈 초안, 순서표, 파일 겹침표 | 없음 (초안만) |
-| `ready-release-check` | 스킬 | 운영 배포(`main`에 `v*` 태그) 전 | 지난 태그 이후 PR, 반쯤 켜진 기능, CI·의존성 경고, 마이그레이션 되돌리기, 배포 보안, 롤백 준비 → Go / 조건부 / No-go, 릴리스 노트·태그 명령 초안 | 없음 (태그는 사람) |
+| `ready-release-check` | 스킬 | 마일스톤 릴리스(`develop` → `main` PR, `v*` 태그) 전 | `main`에 없는 `develop` PR, 반쯤 켜진 기능, CI·의존성 경고, 마이그레이션 되돌리기, 배포 보안, 롤백 준비 → Go / 조건부 / No-go, 릴리스 노트·태그 명령 초안 | 없음 (PR·태그는 사람) |
 
 흐름: `ready-issue-splitter`(초안) → 사람이 이슈 생성 → `ready-issue-coder` → `ready-contract-checker` → `ready-pr-reviewer` → PR → 리뷰어 승인 → Squash 머지(dev 배포) → `ready-release-check` → QA Go → DevOps가 `v*` 태그(운영 배포).
 
@@ -37,7 +37,7 @@ PR 본문에 이름이 나온 횟수 (차곡은 PR 「AI 사용」 칸, 나머�
 | 차곡 `contract-checker` 에이전트 | 144 | **가져옴** → `ready-contract-checker` |
 | 차곡 `issue-coder` + `bug-fix` | 40 + 11 | **합쳐서 가져옴** → `ready-issue-coder` (분량 1/2) |
 | 돌아올개 `issue-splitter` | 1 (요구사항 58 → 이슈 초안 35, 한 번에) | **가져옴** → `ready-issue-splitter` |
-| 차곡 `release-check` | 15 | **줄여서 가져옴** → `ready-release-check`. `develop → main` 릴리스 PR 대신 `main`에 `v*` 태그(운영 배포) 전 점검. 레포 3개 묶음·마일스톤 단계 판정은 뺌 |
+| 차곡 `release-check` | 15 | **줄여서 가져옴** → `ready-release-check`. `develop → main` 릴리스 PR(Merge commit)과 `v*` 태그 전 점검 (CONTRIBUTING 2-2). 레포 3개 묶음·M2~M5 단계 판정은 뺌 |
 | 차곡 `scope-guard`·`scope-keeper` | 8 | 뺌. ai-rules 「범위」로 충분. PM 개인 스킬 후보 |
 | 차곡 `seed-data`·`seed-builder` | 13 | 스킬 대신 규칙 한 단락 ([개발규칙 9장](개발규칙.md#9-테스트-이름) 시드) |
 | 차곡 `issue-writer`, `spec-sync` 모드 A·B | 5, 10 | 뺌. splitter와 contract-check가 핵심을 맡는다 |

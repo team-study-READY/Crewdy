@@ -1,24 +1,24 @@
 ---
 name: ready-release-check
-description: READY 운영 배포 전에 main에 `v*` 태그를 붙여도 되는지 점검한다(태그 = 운영 배포, 기술스택 7장). 지난 태그 이후 들어온 PR·이슈, 반쯤 켜진 기능, 범위 위반, CI·의존성 경고, 마이그레이션·되돌리기 SQL, 배포 보안(CSP·actuator·시연 기능), dev 서버 확인 순서, 롤백 준비를 모아 Go / 조건부 / No-go 보고서와 릴리스 노트·태그 명령 초안을 만든다. 읽기만 하고 태그·push·배포는 하지 않는다. "릴리스 점검", "배포 전 확인", "운영 올려도 돼?", "태그 달기 전", "Go/No-go"이면 이 스킬을 쓴다.
+description: READY 마일스톤 릴리스 전에 develop → main 릴리스 PR을 열고 운영 태그(`v*`)를 붙여도 되는지 점검한다(CONTRIBUTING 2-2, 기술스택 7장). main에 없는 develop 커밋·PR, 반쯤 켜진 기능, 범위 위반, CI·의존성 경고, 마이그레이션·되돌리기 SQL, 배포 보안(CSP·actuator·시연 기능), dev 서버 확인 순서, 롤백 준비를 모아 Go / 조건부 / No-go 보고서와 릴리스 PR 본문·태그 명령 초안을 만든다. 읽기만 하고 PR 머지·태그·push·배포는 하지 않는다. "릴리스 점검", "main 머지 전", "배포 전 확인", "운영 올려도 돼?", "마일스톤 끝", "Go/No-go"이면 이 스킬을 쓴다.
 ---
 
-# READY 릴리스 점검 (main → 운영 태그)
+# READY 릴리스 점검 (develop → main → 운영 태그)
 
-READY는 `develop` 없이 `main` 하나다 (D-001, CONTRIBUTING). `main` 머지는 dev 서버, **`v*` 태그는 운영 배포**다 (기술스택 7장). 그래서 릴리스 점검은 "태그를 붙여도 되는가"를 본다. Go/No-go 판단은 QA(출시 Go/No-go 담당), 태그·배포는 DevOps·릴리스 담당이 한다 (기술스택 1장). 이 스킬은 근거만 모은다.
+기능 PR은 `develop`에 Squash로 들어가 dev 서버에 배포되고, 마일스톤이 끝나면 **`develop` → `main` 릴리스 PR**(Merge commit)을 머지한 뒤 **`v*` 태그로 운영 배포**한다 (CONTRIBUTING 2-2, 기술스택 7장). 이 스킬은 "이번 `develop`을 운영에 올려도 되는가"를 본다. Go/No-go 판단과 릴리스 PR 승인은 QA, 릴리스 PR 생성·태그·배포는 DevOps·릴리스 담당이 한다 (기술스택 1장). 이 스킬은 근거만 모은다.
 
 ❓ 태그 이름 형식(예: `v0.1.0`)과 운영 배포 워크플로는 아직 문서에 없다. 없으면 "미정"으로 보고하고 지어내지 않는다.
 
-## 0. 이번 릴리스 범위
+## 0. 이번 릴리스 범위 (main에 없는 develop)
 
 ```bash
 git fetch origin --tags
-PREV=$(git describe --tags --abbrev=0 --match 'v*' origin/main 2>/dev/null)   # 없으면 첫 릴리스
-git log --oneline ${PREV:+$PREV..}origin/main
-gh pr list --state merged --base main --limit 200 --json number,title,body,labels,mergedAt
+git log --oneline --first-parent origin/main..origin/develop     # 이번에 나갈 PR (develop은 Squash라 커밋 하나 = PR 하나)
+git describe --tags --abbrev=0 --match 'v*' origin/main 2>/dev/null   # 지난 운영 태그 (없으면 첫 릴리스)
+gh pr list --state merged --base develop --limit 200 --json number,title,body,labels,mergedAt,milestone
 ```
 
-지난 태그 이후 머지된 PR만 본다. Squash Merge라 커밋 하나 = PR 하나다.
+`origin/main..origin/develop`에 있는 커밋의 PR만 본다. 마일스톤이 붙은 이슈가 아직 열려 있으면 「확인 필요」에 적는다. 첫 릴리스가 아니면 `main`과 `develop` 사이에 `main`에만 있는 커밋(릴리스 머지 커밋 말고)이 없어야 한다 — 있으면 누군가 `main`에 직접 넣은 것이다.
 
 ## 1. 점검 항목
 
@@ -26,7 +26,7 @@ gh pr list --state merged --base main --limit 200 --json number,title,body,label
 | --- | --- | --- | --- |
 | A | **반쯤 켜진 기능** | 포함 PR 본문 첫 줄 `Closes`/`Refs`. `Refs`만 들어간 이슈는 미완 기능이다 → 사용자에게 보이는 화면·API가 열려 있는지 본다. BE만 들어가고 FE 짝 이슈가 안 들어간 기능도 같다 | 사용자에게 보이면 막음 |
 | B | 범위 | 기획안 9장 Must 밖 기능, 16장 미정을 코드로 정한 것, 시연 기능이 `@Profile("!prod")` 밖에 있음 (D-009) | 막음 |
-| C | CI | `main` 최신 커밋의 `gh run list --branch main` ✅, DB 테스트 SKIPPED 없음 (SKIPPED는 통과 아님). 열린 Dependabot 보안 경고 `gh api repos/{owner}/{repo}/dependabot/alerts?state=open` (403이면 "미검증(권한)") → 심각도별로 목록만 | ❌·SKIPPED면 막음. 보안 경고를 막을지는 문서에 기준이 없어 ❓ QA 판단 |
+| C | CI | `develop` 최신 커밋의 `gh run list --branch develop` ✅, DB 테스트 SKIPPED 없음 (SKIPPED는 통과 아님). 열린 Dependabot 보안 경고 `gh api repos/{owner}/{repo}/dependabot/alerts?state=open` (403이면 "미검증(권한)") → 심각도별로 목록만 | ❌·SKIPPED면 막음. 보안 경고를 막을지는 문서에 기준이 없어 ❓ QA 판단 |
 | D | 마이그레이션 | 범위 안 `db/migration` 파일 목록. 머지된 파일 수정 없음(`db-rules.sh`), PR마다 되돌리기 SQL이 적혀 있음 (기술스택 7장), 빈 DB 새 설치 + dev DB 재실행 up to date (ai-rules L3) | 되돌리기 없으면 막음 |
 | E | 배포 보안 | dev에서 `curl -sI <dev 주소>`로 CSP 헤더 (회고_교훈 2장), 운영 `/actuator`가 외부에서 막힘, 번들 비밀값 검사 통과, 운영 비밀값(GitHub Secrets·SSM)은 **설정됨 / 미설정**만 확인 (값을 읽지 않음) | 막음 |
 | F | 문서·계약 | 범위 안 Controller·DTO·`api.ts`·`types.ts`가 바뀌었으면 `ready-contract-checker`에 범위를 넘긴다. API·DB·권한이 바뀐 PR에 문서 수정이 같이 있는지 | ❌이면 막음 |
@@ -52,7 +52,7 @@ query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){
 ## 3. 출력
 
 ```markdown
-# 릴리스 점검: <태그 후보> (YYYY-MM-DD) · 범위 <PREV>..<main 커밋>
+# 릴리스 점검: <태그 후보> (YYYY-MM-DD) · 범위 origin/main..<develop 커밋> (지난 태그 <PREV>)
 
 ## 판정: Go / 조건부 / No-go
 한 줄 이유 (1장 표에서 「막음」이 된 항목이 하나라도 있으면 → No-go, 사람 판단만 남음 → 조건부, 모두 깨끗 → Go)
@@ -71,7 +71,13 @@ query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){
 ## 릴리스 노트 초안
 (사용자에게 보이는 변화만, 포함 PR 제목에서)
 
-## 태그 명령 (DevOps가 실행)
+## 릴리스 PR 본문 초안
+제목: chore(release): <마일스톤> <태그 후보>
+- 판정, 포함 PR 목록(`Refs #n`, **Closes 쓰지 않음**), 해결한 막는 항목, 미룬 지적과 사유
+
+## 릴리스 PR · 태그 명령 (DevOps가 실행, QA 승인 뒤)
+gh pr create --base main --head develop --title "chore(release): <마일스톤> <태그>" --body-file release.md
+# GitHub에서 QA 승인 + CI ✅ 확인 뒤 Merge commit으로 머지 (main은 Merge commit만 허용)
 git switch main && git pull --ff-only
 git tag -a <태그> -m "<요약>"
 git push origin <태그>          # 운영 배포가 시작된다
@@ -82,6 +88,6 @@ PR 「AI 사용」/릴리스 기록용 한 줄: `| 날짜 | <태그> | ready-rel
 
 ## 지킬 것
 
-- **읽기만 한다.** `git tag`·`git push`·`gh release create`·배포 명령은 사람이 실행한다 (`.claude/settings.json`이 확인을 묻는다). 사람이 태그를 시켜도 **이 스킬은 실행하지 않고** 3장 태그 명령 초안만 준다. 판정이 No-go면 그 사실을 먼저 말한다.
+- **읽기만 한다.** 릴리스 PR 생성·머지, `git tag`·`git push`·`gh release create`·배포 명령은 사람이 실행한다 (`.claude/settings.json`이 확인을 묻는다). 사람이 시켜도 **이 스킬은 실행하지 않고** 3장 명령 초안만 준다. 판정이 No-go면 그 사실을 먼저 말한다.
 - 실행하지 못한 확인은 "미검증(이유)". dev 서버가 없거나 주소를 모르면 2장은 "QA 확인 필요"로 둔다.
 - 운영 서버·DB에 쓰기 요청을 보내지 않는다. `.env`·비밀값 내용을 읽지 않는다.

@@ -16,7 +16,7 @@ disable-model-invocation: true
 
 ## 읽을 것
 
-기획안 9장(MVP 범위)·11장(흐름)·6·10장(규칙), [기술스택](../../../docs/설계/기술스택.md) 4장 패키지, [결정기록](../../../docs/설계/결정기록.md), `.github/ISSUE_TEMPLATE/feature.yml`(칸 순서), `.github/labels.yml`(라벨), 이미 있는 이슈(`gh issue list --state all --search "<기능>"`).
+기획안 9장(MVP 범위)·11장(흐름)·6·10장(규칙), [기술스택](../../../docs/01-overview/기술스택.md) 4장 패키지, [결정기록](../../../docs/04-development/결정기록.md), `.github/ISSUE_TEMPLATE/feature.yml`(칸 순서), `.github/labels.yml`(라벨), 이미 있는 이슈(`gh issue list --state all --search "<기능>"`).
 
 ## 출력
 

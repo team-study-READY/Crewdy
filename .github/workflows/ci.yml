@@ -50,7 +50,7 @@ jobs:
       - uses: pnpm/action-setup@v4
         if: steps.detect.outputs.exists == 'true'
         with:
-          package_json_file: frontend/package.json   # "packageManager": "pnpm@10.x" 로 버전 고정
+          package_json_file: frontend/package.json   # workspace 루트. "packageManager": "pnpm@10.x" 로 버전 고정
       - uses: actions/setup-node@v4
         if: steps.detect.outputs.exists == 'true'
         with:
@@ -60,29 +60,46 @@ jobs:
       - if: steps.detect.outputs.exists == 'true'
         run: pnpm install --frozen-lockfile
       - if: steps.detect.outputs.exists == 'true'
-        run: pnpm lint
+        run: pnpm lint   # 루트 스크립트: pnpm -r lint (앱·사이트·ui)
       - if: steps.detect.outputs.exists == 'true'
-        run: pnpm exec tsc --noEmit
+        name: workspace 패키지마다 lint·typecheck·test·build 스크립트 확인
+        # pnpm -r 은 스크립트가 없는 패키지를 조용히 건너뛴다. 빠지면 검사가 사라진 채 초록이 되므로 여기서 막는다.
+        run: |
+          fail=0
+          for p in apps/*/package.json packages/*/package.json; do
+            [ -f "$p" ] || continue
+            for s in lint typecheck test build; do
+              node -e "process.exit(require('./$p').scripts?.['$s'] ? 0 : 1)" || { echo "::error::$p 에 '$s' 스크립트가 없습니다"; fail=1; }
+            done
+          done
+          exit $fail
       - if: steps.detect.outputs.exists == 'true'
-        run: pnpm test   # CI=true 라 vitest가 watch 없이 한 번 돈다
+        run: pnpm typecheck   # 루트 스크립트: pnpm -r typecheck (앱·사이트·ui 모두 tsc --noEmit)
+      - if: steps.detect.outputs.exists == 'true'
+        run: pnpm test   # 루트 스크립트: pnpm -r test. CI=true 라 vitest가 watch 없이 한 번 돈다
       - if: steps.detect.outputs.exists == 'true'
         name: build
         # .env.example과 같은 가짜 값만. 실제 비밀값을 넣지 않는다.
         env:
           VITE_API_BASE_URL: http://localhost:8080
-        run: pnpm build
+        run: pnpm build   # 루트 스크립트: pnpm -r build (apps/app/dist, apps/site/out)
       - if: steps.detect.outputs.exists == 'true'
         name: 번들 크기 (gzip)
         run: |
           {
-            echo "### 프론트 번들 (gzip)"
+            echo "### 앱 번들 (gzip)"
             echo '| 파일 | KB |'; echo '| --- | ---: |'
-            for f in dist/assets/*.js; do printf '| %s | %s |\n' "$(basename "$f")" "$(( $(gzip -c "$f" | wc -c) / 1024 ))"; done | sort -t'|' -k3 -nr | head -15
+            for f in apps/app/dist/assets/*.js; do printf '| %s | %s |\n' "$(basename "$f")" "$(( $(gzip -c "$f" | wc -c) / 1024 ))"; done | sort -t'|' -k3 -nr | head -15
           } >> "$GITHUB_STEP_SUMMARY"
       - if: steps.detect.outputs.exists == 'true'
         name: 빌드 산출물 비밀값 검사 (개발규칙 1-10, D-009)
         working-directory: .
-        run: bash .github/scripts/bundle-secret-check.sh frontend/dist
+        run: |
+          # 빌드 뒤인데 산출물 폴더가 없으면 검사가 조용히 빠지므로 실패시킨다 (site는 output: 'export' 누락 시 out/이 없다).
+          for d in frontend/apps/app/dist frontend/apps/site/out; do
+            [ -d "$d" ] || { echo "::error::$d 없음 — 빌드 경로 또는 Next.js output: 'export' 확인"; exit 1; }
+            bash .github/scripts/bundle-secret-check.sh "$d"
+          done
 
   backend:
     name: backend

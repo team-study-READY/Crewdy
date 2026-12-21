@@ -28,7 +28,7 @@ gh pr list --state merged --base develop --limit 200 --json number,title,body,la
 | B | 범위 | 기획안 9장 Must 밖 기능, 16장 미정을 코드로 정한 것, 시연 기능이 `@Profile("!prod")` 밖에 있음 (D-009) | 막음 |
 | C | CI | `develop` 최신 커밋의 `gh run list --branch develop` ✅, DB 테스트 SKIPPED 없음 (SKIPPED는 통과 아님). 열린 Dependabot 보안 경고 `gh api repos/{owner}/{repo}/dependabot/alerts?state=open` (403이면 "미검증(권한)") → 심각도별로 목록만 | ❌·SKIPPED면 막음. 보안 경고를 막을지는 문서에 기준이 없어 ❓ QA 판단 |
 | D | 마이그레이션 | 범위 안 `db/migration` 파일 목록. 머지된 파일 수정 없음(`db-rules.sh`), PR마다 되돌리기 SQL이 적혀 있음 (기술스택 7장), 빈 DB 새 설치 + dev DB 재실행 up to date (ai-rules L3) | 되돌리기 없으면 막음 |
-| E | 배포 보안 | dev에서 `curl -sI <dev 주소>`로 CSP 헤더 (회고_교훈 2장), 운영 `/actuator`가 외부에서 막힘, 번들 비밀값 검사 통과, 운영 비밀값(GitHub Secrets·SSM)은 **설정됨 / 미설정**만 확인 (값을 읽지 않음) | 막음 |
+| E | 배포 보안 | dev에서 `curl -sI`로 CSP 헤더를 **앱(`apps/app`)·공개 사이트(`apps/site`) 주소 각각** 확인 (회고_교훈 2장, D-013), 운영 `/actuator`가 외부에서 막힘, 번들 비밀값 검사 통과, 운영 비밀값(GitHub Secrets·SSM)은 **설정됨 / 미설정**만 확인 (값을 읽지 않음) | 막음 |
 | F | 문서·계약 | 범위 안 Controller·DTO·`api.ts`·`types.ts`가 바뀌었으면 `ready-contract-checker`에 범위를 넘긴다. API·DB·권한이 바뀐 PR에 문서 수정이 같이 있는지 | ❌이면 막음 |
 | G | CodeRabbit 미해결 | 포함 PR마다 아래 GraphQL로 `isResolved: false` 스레드. 수정 / 미룸 / 반영 안 함으로 분류 제안. 격리·익명·보안·데이터 손상이면 막는 항목 | 경우에 따라 |
 | H | 롤백 준비 | 직전 운영 Docker 이미지 태그, 최근 RDS 스냅샷 시각, 출시 전 롤백 리허설 1회 여부 (기술스택 7장) | 첫 출시는 리허설 없으면 막음 |

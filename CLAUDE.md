@@ -1,7 +1,7 @@
 # CLAUDE.md — READY에서 AI로 작업할 때
 
 교육기관 특화 학습 협업 SaaS (학원 스터디 그룹웨어). 같은 학원 수강생끼리, 연락처 교환 없이, 정해진 기간 동안 공부만 같이 하는 스터디 공간.
-모노레포: `frontend/`(React 19 · TS · Vite · PWA), `backend/`(Java 21 · Spring Boot 4 · PostgreSQL · Redis), `docs/`.
+모노레포: `frontend/`(pnpm workspace: `apps/app` Vite + React 19 PWA, `apps/site` Next.js 공개 사이트), `backend/`(Java 21 · Spring Boot 4 · PostgreSQL · Redis), `docs/`.
 
 ## 먼저 읽을 곳
 
@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | 루트 | `node scripts/check-docs.mjs` | 문서 상대 링크 검사 |
 | `backend/` | `./gradlew build` | 컴파일 + 테스트(ArchUnit 포함, Testcontainers는 Docker 필요) |
-| `frontend/` | `pnpm lint && pnpm tsc --noEmit && pnpm test && pnpm build` | CI와 같은 순서 |
+| `frontend/` | `pnpm lint && pnpm typecheck && pnpm test && pnpm build` | CI와 같은 순서 (workspace 루트에서 두 앱 모두) |
 
 ## 깃
 

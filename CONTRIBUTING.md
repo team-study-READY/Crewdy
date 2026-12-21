@@ -44,7 +44,7 @@ PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **P
 
 | 언제 | 마일스톤이 끝날 때. 마일스톤은 PM이 GitHub Milestones로 정한다 (길이 추천 2주, 기술스택 9장 미정) |
 | --- | --- |
-| 누가 | 릴리스 PR은 DevOps·릴리스 담당이 연다. 승인은 QA(Go/No-go)가 한다 — 운영 규칙이고, 보호 규칙은 승인 1명만 강제한다. 승인자는 head가 `develop`인지 확인한다 |
+| 누가 | 릴리스 PR은 형상관리자(7장)가 연다. **QA가 Go/No-go를 코멘트로** 남기고, **승인은 7장 「자기 작업은 자기가 승인하지 않는다」**(형상관리자가 열었으면 PM). 대행 형상관리자(QA)가 열었으면 PM이 Go/No-go와 승인을 함께 한다. 승인자는 head가 `develop`인지 확인한다 |
 | 점검 | `ready-release-check` 스킬 → Go / 조건부 / No-go |
 | PR | head `develop` → base `main`, 제목 `chore(release): <마일스톤> v0.x.y`, 본문에 포함 PR 목록. **이슈를 닫는 `Closes`는 쓰지 않는다** (이슈는 `develop` 머지 때 이미 닫힘) |
 | 머지 | **Merge commit** (규칙으로 고정). Squash하면 다음 릴리스 PR이 충돌한다 (1팀 TS-01). 머지해도 `develop`은 지워지지 않는다(기본 브랜치) |
@@ -59,7 +59,10 @@ PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **P
 - **명세가 바뀌는 변경**(마이그레이션, Controller·DTO, ErrorCode, 상태 전이)은 같은 PR에서 `docs/04-development/` 문서도 고친다.
 - 리뷰어는 코드가 아니라 **동작**을 확인한다: 실패 경로, 권한, 다른 학원, 동시 요청, 시간 경계.
 - CodeRabbit 리뷰는 참고다. 승인은 사람이 한다.
+- **리뷰 → 수정 → 재검증 → 승인 → 머지.** 열린 PR에서 고칠 수 있는 지적은 그 PR에서 고친다(범위 밖만 후속 이슈). 승인 뒤 새 커밋이 오면 승인이 무효가 되므로 다시 받는다. 고치지 않은 지적을 해결 처리하지 않는다(대화 해결 필수).
+- L3 PR(ai-rules 작업 등급)은 작성자가 아닌 사람의 리뷰를 받는다. 승인자는 7장 「자기 작업은 자기가 승인하지 않는다」.
 - ❌가 붙은 PR은 머지하지 않는다. 검사를 끄거나 약하게 바꿔서 통과시키지 않는다.
+- `pr-check`가 막는 것: PR 제목·브랜치 이름 형식(Dependabot·GitHub Revert 브랜치·릴리스 PR은 제외), 이슈 연결(Closes/Refs) 없음, AI 공동 작성자 표기, 비밀값·민감 파일·설정 파일의 평문 비밀번호, DB·Flyway 규칙, 문서 없이 바뀐 마이그레이션, 워크플로 권한. 경고만: 문서 없이 바뀐 Controller·DTO·ErrorCode, `secrets.*` 사용.
 
 ## 4. 결정
 
@@ -84,7 +87,36 @@ for l in yaml.safe_load(open('.github/labels.yml')):
 PY
 ```
 
-## 7. 처음 받았을 때
+## 7. 형상관리자와 승인 (D-015)
+
+레포 설정·보호 규칙·`.github/`·`.claude/`·릴리스를 책임지는 사람이 형상관리자다. 다른 문서의 「DevOps·릴리스 담당」은 이 표의 **현재 형상관리자**를 뜻한다.
+
+| 역할 | 사람 (계정) | 하는 일 |
+| --- | --- | --- |
+| 주 형상관리자 | 김예린 (`paaaraaaeaaa`, DevOps·릴리스) | 릴리스 PR 생성·`main` 머지·태그, 상시 Draft 릴리스 PR(2-2), 레포 설정·보호 규칙, `.github/`·`.claude/` 리뷰 |
+| 대행 형상관리자 | 양다연 (`yang7493` ❓ 계정 확인 전, QA) | 주 형상관리자가 없을 때 같은 일을 대행한다. 주 형상관리자보다 넓은 권한은 없다 |
+| 교차 검토자 | 최은정 (`eunjung01230`, PM) | 형상관리자가 작성·수행한 작업을 승인한다 |
+
+**현재 형상관리자: 김예린** (대행 아님). 대행을 시작·끝낼 때 PM 확인을 이슈에 남기고 이 줄을 고친다. 대행이 끝나면 대행자가 그동안의 결정·머지·설정 변경을 이슈에 인계 메모로 남긴다.
+
+- **자기 작업은 자기가 승인하지 않는다.**
+
+  | 작성·수행한 사람 | 승인하는 사람 |
+  | --- | --- |
+  | 형상관리자(주·대행) | PM |
+  | PM | 형상관리자 |
+  | 그 밖의 팀원 | 아무 팀원 1명. `.github/`·`.claude/`는 형상관리자 |
+  | 위 사람이 공동 작성 등으로 독립적이지 않음 | 작성에 참여하지 않은 다른 팀원 |
+
+  L3(ai-rules)는 그 영역 담당 리뷰를 더한다. CI ✅·`ready-pr-reviewer`·CodeRabbit은 사람의 승인을 대신하지 않는다.
+- **GitHub 설정 (형상관리자가 관리):**
+  - `main`: 머지(push) 허용 = 주 형상관리자 + 대행 형상관리자. PR 필수, 승인 1명, 새 커밋이 오면 승인 무효, 대화 해결 필수, **관리자에게도 적용**, force push·삭제 금지, Merge commit만.
+  - `develop`: PR 필수, 승인 1명, 새 커밋이 오면 승인 무효, 대화 해결 필수, **관리자에게도 적용**, force push·삭제 금지, Squash만. 머지는 승인한 팀원 누구나.
+  - 장치: 머지 방식은 ruleset(D-014, 우회 없음). **머지할 수 있는 사람·관리자 적용·대화 해결은 classic branch protection** — `main`의 Restrict who can push(사용자 = 주·대행 형상관리자), Do not allow bypassing(enforce admins), Require conversation resolution. 바꾼 뒤 형상관리자가 `gh api …/branches/main/protection`·`…/rulesets`를 조회해 이 절과 맞는지 이슈에 남긴다.
+  - 리뷰 요청 자동 지정은 [CODEOWNERS](.github/CODEOWNERS). 코드 담당은 개발 분담(#26)이 정해지면 채운다. 형상관리자 본인 PR은 CODEOWNERS가 본인을 가리키므로 **PM을 리뷰어로 직접 지정**한다.
+- AI는 형상관리자가 아니다. AI가 `main`에 머지하는 조건은 [ai-rules](.claude/rules/ai-rules.md) 「main 머지와 승인」.
+
+## 8. 처음 받았을 때
 
 ```bash
 git clone https://github.com/team-study-READY/Crewdy.git && cd Crewdy

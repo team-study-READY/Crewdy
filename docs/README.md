@@ -43,6 +43,6 @@
 | --- | --- |
 | 개발 규칙 | [개발규칙](04-development/개발규칙.md) |
 | 결정 기록 (D-xxx) | [결정기록](04-development/결정기록.md) |
-| AI 에이전트·스킬 | [AI_에이전트](04-development/AI_에이전트.md) |
+| AI 에이전트·스킬 | [AI_에이전트](04-development/AI_에이전트.md) (무엇·왜), [AI_시작하기](04-development/AI_시작하기.md) (받아서 쓰는 법) |
 | 이전 팀 회고 교훈 | [회고_교훈](04-development/회고_교훈.md) |
 | 트러블슈팅 | [트러블슈팅](04-development/트러블슈팅.md) |

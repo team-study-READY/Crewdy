@@ -28,7 +28,7 @@
 
 - 기본 브랜치는 `develop`, `main`은 운영 배포본. 둘 다 보호 브랜치이고 직접 push하지 않는다 (D-014).
 - 브랜치·커밋·PR·릴리스 규칙: [CONTRIBUTING.md](CONTRIBUTING.md)
-- AI(Claude Code)로 작업할 때: [CLAUDE.md](CLAUDE.md), [.claude/rules](.claude/rules), [AI_에이전트](docs/04-development/AI_에이전트.md)
+- AI(Claude Code)로 작업할 때: [CLAUDE.md](CLAUDE.md), [.claude/rules](.claude/rules), [AI_시작하기](docs/04-development/AI_시작하기.md), [AI_에이전트](docs/04-development/AI_에이전트.md)
 - 문서 검사: `node scripts/check-docs.mjs` (CI `docs` job과 같음)
 
 ## 팀

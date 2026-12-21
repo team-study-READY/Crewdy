@@ -47,7 +47,7 @@ jobs:
         run: |
           if [ -f frontend/package.json ]; then echo "exists=true" >> "$GITHUB_OUTPUT"
           else echo "exists=false" >> "$GITHUB_OUTPUT"; echo "frontend/package.json 없음 — 건너뜀 (스캐폴딩 전)"; fi
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: steps.detect.outputs.exists == 'true'
         with:
           package_json_file: frontend/package.json   # workspace 루트. "packageManager": "pnpm@10.x" 로 버전 고정

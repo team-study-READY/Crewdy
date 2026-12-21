@@ -35,7 +35,7 @@ done < <(git diff --name-status "$BASE...$HEAD")
 # 5) 같은 버전 번호가 두 번 있으면 안 된다 (동시에 만든 두 PR)
 if [ -d "$MIG" ]; then
   dup=$(ls "$MIG" | grep -oE '^V[0-9]+' | sort | uniq -d)
-  [ -n "$dup" ] && err "$MIG" "같은 버전 번호가 둘 있습니다: $dup. main을 합친 뒤 번호를 올리세요."
+  [ -n "$dup" ] && err "$MIG" "같은 버전 번호가 둘 있습니다: $dup. develop을 합친 뒤 번호를 올리세요."
 fi
 
 # 6) JPA는 validate만

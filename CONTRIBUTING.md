@@ -44,7 +44,7 @@ PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **P
 
 | 언제 | 마일스톤이 끝날 때. 마일스톤은 PM이 GitHub Milestones로 정한다 (길이 추천 2주, 기술스택 9장 미정) |
 | --- | --- |
-| 누가 | 릴리스 PR은 DevOps·릴리스 담당이 연다. 승인은 QA(Go/No-go) |
+| 누가 | 릴리스 PR은 DevOps·릴리스 담당이 연다. 승인은 QA(Go/No-go)가 한다 — 운영 규칙이고, 보호 규칙은 승인 1명만 강제한다. 승인자는 head가 `develop`인지 확인한다 |
 | 점검 | `ready-release-check` 스킬 → Go / 조건부 / No-go |
 | PR | head `develop` → base `main`, 제목 `chore(release): <마일스톤> v0.x.y`, 본문에 포함 PR 목록. **이슈를 닫는 `Closes`는 쓰지 않는다** (이슈는 `develop` 머지 때 이미 닫힘) |
 | 머지 | **Merge commit** (규칙으로 고정). Squash하면 다음 릴리스 PR이 충돌한다 (1팀 TS-01). 머지해도 `develop`은 지워지지 않는다(기본 브랜치) |

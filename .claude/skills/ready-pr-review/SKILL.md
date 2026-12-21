@@ -10,13 +10,13 @@ description: READY PR을 머지 전에 점검한다. PR diff·본문·CI를 개�
 ## 1. 가져오기
 
 - PR이 있으면: `gh pr view <n> --json title,body,baseRefName,headRefName,files` · `gh pr diff <n>` · `gh pr checks <n>` · 연결 이슈 `gh issue view <n>`
-- PR 전 자가 점검이면: `git fetch origin` · `git diff origin/main...HEAD` · `git log origin/main..HEAD`. 결론은 "올려도 됨 / 고친 뒤 올림", 코멘트 초안 대신 PR 템플릿에서 빠진 칸을 알려 준다.
+- PR 전 자가 점검이면: `git fetch origin` · `git diff origin/develop...HEAD` · `git log origin/develop..HEAD`. 결론은 "올려도 됨 / 고친 뒤 올림", 코멘트 초안 대신 PR 템플릿에서 빠진 칸을 알려 준다.
 
 ## 2. 검토 순서
 
 | # | 무엇 | 기준 | 위반이면 |
 | --- | --- | --- | --- |
-| 0 | 형식·CI | base `main`, 제목 `type(scope): …`(pr-check), 본문 첫 줄 `Closes #n`(이슈 완료) 또는 `Refs #n`(일부, CONTRIBUTING 2-1). **`gh pr checks`에 ❌가 하나라도 있으면 "머지하지 않음"**. Draft는 판단하지 않는다 | blocker |
+| 0 | 형식·CI | base `develop` (릴리스 PR만 `develop` → `main`, CONTRIBUTING 2-2), 제목 `type(scope): …`(pr-check), 본문 첫 줄 `Closes #n`(이슈 완료) 또는 `Refs #n`(일부, CONTRIBUTING 2-1). **`gh pr checks`에 ❌가 하나라도 있으면 "머지하지 않음"**. Draft는 판단하지 않는다 | blocker |
 | 1 | 완료 조건 | `Closes`면 이슈 「완료 조건」 전체를 채웠는가. `Refs`면 PR 본문에 적은 범위만 | major |
 | 2 | 범위 | 기획안 9장 Must 밖 기능, 16장 미정을 코드로 정함, 이슈 밖 리팩터링, 미리 만든 빈 화면·API·테이블 | blocker |
 | 3 | 학원 격리 | 소속 확인 없이 경로 `academyId` 사용, 본문의 `academy_id`를 믿음, 다른 학원 자원에 403(404여야 함), 개인 데이터에 `account_id` 조건 없음 (개발규칙 2장, D-011) | blocker |

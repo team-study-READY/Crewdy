@@ -7,7 +7,7 @@
 | [docs/기획](docs/기획) | 기획안, 요구사항, 운영 정책 |
 | [docs/설계](docs/설계) | [기술 스택](docs/설계/기술스택.md), [아키텍처](docs/설계/아키텍처.html), [개발 규칙](docs/설계/개발규칙.md), [결정 기록](docs/설계/결정기록.md), [회고 교훈](docs/설계/회고_교훈.md), ERD, API 명세 |
 | [docs/기록](docs/기록) | [트러블슈팅](docs/기록/트러블슈팅.md) |
-| [frontend](frontend) | React 19 · TypeScript · Vite · PWA |
+| [frontend](frontend) | 앱: React 19 · TypeScript · Vite · PWA / 공개 사이트: Next.js (정적) |
 | [backend](backend) | Java 21 · Spring Boot 4 · PostgreSQL · Redis |
 
 ## 시작하기

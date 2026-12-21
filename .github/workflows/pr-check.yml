@@ -25,7 +25,18 @@ jobs:
           if ! [[ "$TITLE" =~ $re ]]; then
             echo "::error::PR 제목은 '종류(범위): 요약 (#이슈)' 형식이어야 합니다. 예: feat(be): 종료일 지난 그룹 자동 해산 (#12)"; exit 1
           fi
+      - name: main에는 develop 릴리스 PR만 (CONTRIBUTING 2-2, D-014)
+        if: github.event.pull_request.base.ref == 'main'
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" != "develop" ] || [ "$HEAD_REPO" != "$BASE_REPO" ]; then
+            echo "::error::main으로는 develop → main 릴리스 PR만 엽니다. 작업 브랜치는 develop으로 PR을 여세요."; exit 1
+          fi
       - name: 본문에 이슈 연결 (Closes/Refs #n)
+        if: github.event.pull_request.base.ref != 'main'
         env:
           BODY: ${{ github.event.pull_request.body }}
         run: |

@@ -5,10 +5,13 @@
 ## 1. 흐름
 
 ```
-이슈 (템플릿) → 브랜치 → 커밋 → PR (템플릿) → CI ✅ + 리뷰 1명 → Squash Merge → 브랜치 삭제
+이슈 → 브랜치(develop에서) → PR → develop (CI ✅ + 리뷰 1명, Squash) → dev 서버
+                                    └ 마일스톤 끝: 릴리스 PR develop → main (Merge commit) → v* 태그 → 운영
 ```
 
-- `main`에 직접 push하지 않는다. `main`은 보호 브랜치이고 필수 검사는 `frontend`·`backend`·`pr-check`·`docs`다.
+- **`develop`이 기본 브랜치다.** 모든 작업 브랜치는 `develop`에서 따고 PR도 `develop`으로 연다 (D-014).
+- **`main`은 운영 배포본이다.** `develop` → `main` 릴리스 PR만 들어간다(`pr-check`가 막는다). 직접 push하지 않는다.
+- 두 브랜치 모두 보호 브랜치이고 필수 검사는 `frontend`·`backend`·`pr-check`·`docs`, 리뷰 1명이다. 머지 방식은 GitHub 규칙으로 고정했다: `develop`은 **Squash만**, `main`은 **Merge commit만**.
 - 작업 전에 이슈 Assignee를 자기로 지정한다. 지정된 이슈는 다른 사람이 손대지 않는다.
 - 한 PR은 한 이슈. 400줄(생성 파일·lockfile 제외)을 넘으면 쪼갠다. 한 이슈를 여러 PR로 나누는 방법은 2-1.
 
@@ -21,7 +24,7 @@
 | 종류 | `feat` `fix` `docs` `refactor` `test` `chore` `design` | |
 | 범위 | `be` `fe` `docs` `ci` 또는 도메인 (`study`, `chat` …) | |
 
-PR 제목 형식은 `pr-check`가 검사한다. Squash Merge만 허용하므로 **PR 제목이 그대로 `main`의 커밋 메시지**가 된다.
+PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **PR 제목이 그대로 `develop`의 커밋 메시지**가 된다.
 
 ### 2-1. 브랜치 수명 — 한 이슈, 여러 브랜치
 
@@ -32,10 +35,21 @@ PR 제목 형식은 `pr-check`가 검사한다. Squash Merge만 허용하므로 
 | 한 이슈를 BE·FE 또는 여러 단계로 나눔 | 브랜치를 PR마다 따로: `feat/12-be-close-batch`, `feat/12-fe-close-notice`. 같은 이슈 번호를 쓴다 |
 | 이슈를 닫지 않는 중간 PR | 본문 첫 줄 `Refs #12` |
 | 이슈를 끝내는 마지막 PR | 본문 첫 줄 `Closes #12` → 머지되면 이슈가 닫힌다 |
-| 머지된 브랜치에서 이어서 작업 | **하지 않는다.** Squash 뒤의 브랜치를 다시 쓰면 이미 들어간 커밋이 다음 PR에 또 나오고 충돌한다. 최신 `main`에서 새 브랜치를 딴다 |
-| 앞 PR이 머지되기 전에 다음 작업을 시작해야 함 | 되도록 `main`에서 딴다. 앞 브랜치 위에 쌓았다면(`feat/12-b` ← `feat/12-a`), 앞 PR이 머지된 뒤 GitHub가 뒤 PR의 기준을 `main`으로 바꿔 준다. 그다음 `git rebase --onto origin/main feat/12-a` 로 앞 커밋을 걷어 낸다 |
+| 머지된 브랜치에서 이어서 작업 | **하지 않는다.** Squash 뒤의 브랜치를 다시 쓰면 이미 들어간 커밋이 다음 PR에 또 나오고 충돌한다. 최신 `develop`에서 새 브랜치를 딴다 |
+| 앞 PR이 머지되기 전에 다음 작업을 시작해야 함 | 되도록 `develop`에서 딴다. 앞 브랜치 위에 쌓았다면(`feat/12-b` ← `feat/12-a`), 앞 PR이 머지된 뒤 GitHub가 뒤 PR의 기준을 `develop`으로 바꿔 준다. 그다음 `git rebase --onto origin/develop feat/12-a` 로 앞 커밋을 걷어 낸다 |
 | 머지 뒤 지워진 브랜치가 다시 필요함 | PR 화면의 **Restore branch** 버튼으로 되살린다 |
 | 머지하지 않고 닫은 PR의 브랜치 | 자동으로 지워지지 않는다. 버릴 것이면 PR을 닫은 사람이 지운다 |
+
+### 2-2. 릴리스 — develop → main (D-014)
+
+| 언제 | 마일스톤이 끝날 때. 마일스톤은 PM이 GitHub Milestones로 정한다 (길이 추천 2주, 기술스택 9장 미정) |
+| --- | --- |
+| 누가 | 릴리스 PR은 DevOps·릴리스 담당이 연다. 승인은 QA(Go/No-go)가 한다 — 운영 규칙이고, 보호 규칙은 승인 1명만 강제한다. 승인자는 head가 `develop`인지 확인한다 |
+| 점검 | `ready-release-check` 스킬 → Go / 조건부 / No-go |
+| PR | head `develop` → base `main`, 제목 `chore(release): <마일스톤> v0.x.y`, 본문에 포함 PR 목록. **이슈를 닫는 `Closes`는 쓰지 않는다** (이슈는 `develop` 머지 때 이미 닫힘) |
+| 머지 | **Merge commit** (규칙으로 고정). Squash하면 다음 릴리스 PR이 충돌한다 (1팀 TS-01). 머지해도 `develop`은 지워지지 않는다(기본 브랜치) |
+| 그 뒤 | `main`에 `v*` 태그 → 운영 배포 (기술스택 7장) |
+| 급한 수정 | 따로 `main`에서 따지 않는다. `fix/*`를 `develop`에 머지한 뒤 마일스톤 밖 릴리스 PR을 연다. 그사이 `develop`에 들어간 미완 기능이 같이 나가지 않는지 `ready-release-check` 「반쯤 켜진 기능」으로 본다 |
 
 ## 3. PR
 

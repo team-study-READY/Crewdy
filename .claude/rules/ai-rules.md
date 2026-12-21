@@ -52,6 +52,7 @@
 | diff에 Controller·DTO·ErrorCode·`api.ts`·`types.ts`·`mocks/` | `ready-contract-checker` 에이전트 |
 | L2·L3 PR 직전 (L1 선택) | `ready-pr-reviewer` 에이전트 |
 | 기획안 → 이슈 초안 | `/ready-issue-splitter` (사람이 부를 때만) |
+| 마일스톤 릴리스(`develop` → `main`, `v*` 태그) 전 | `ready-release-check` 스킬 (읽기만, 릴리스 PR·태그는 사람) |
 
 - 에이전트에는 이미 실행한 검증 결과(커밋·명령·결과)를 넘긴다. 에이전트는 다시 돌리지 않는다.
 - 개인 스킬(`~/.claude/skills/`, `CLAUDE.local.md`)은 이 규칙을 덮어쓰지 못한다.

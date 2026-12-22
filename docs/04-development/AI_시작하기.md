@@ -44,8 +44,8 @@
 
 - 스킬은 요청 내용을 보고 Claude가 고른다. 이름을 꼭 말하지 않아도 된다 (`ready-issue-splitter`만 `/` 명령으로).
 - **Claude가 묻는 것:** 커밋·push·PR·이슈 생성·수정·댓글·닫기, 태그·라벨, rebase, `gh api` 쓰기, 레포·워크플로 설정. 매번 확인을 받는 게 정상이다.
-- **막혀 있는 것:** `.env`·키·`secrets/` 읽기, `develop`·`main` 직접 push(`HEAD:main` 같은 우회 포함), force push, 레포·이슈·릴리스 삭제, 비밀값·변수 변경, `gh api` DELETE, PR 승인. 막혀서 일이 안 되면 설정을 풀지 말고 팀에 알린다.
-- **AI는 도구다:** 커밋·PR 본문에 AI 공동 작성자 표기(Claude 공동 작성자 줄, Claude Code로 만들었다는 꼬리말)를 넣지 않는다. 도구가 기본으로 붙이면 지운다 — `pr-check`가 막는다. `main` 머지는 PR 번호를 지정해 시켜도 사람이 한다 ([ai-rules](../../.claude/rules/ai-rules.md) 「main 머지와 승인」).
+- **막혀 있는 것:** `.env`·키·`secrets/` 읽기, `develop`·`main` 직접 push(`HEAD:main` 같은 우회 포함), force push, 레포·이슈·릴리스 삭제, 비밀값·변수 변경, `gh api` DELETE, PR 승인, 보호 규칙을 건너뛰는 머지(`--admin`). 막혀서 일이 안 되면 설정을 풀지 말고 팀에 알린다.
+- **AI는 도구다:** 커밋·PR 본문에 AI 공동 작성자 표기(Claude 공동 작성자 줄, Claude Code로 만들었다는 꼬리말)를 넣지 않는다. 팀 `settings.json`의 `attribution`이 기본 표기를 꺼 두었고, 그래도 들어가면 `pr-check`가 막는다. AI는 사용자가 PR 번호를 지정해 시키기 전에는 `main`에 머지하지 않는다 ([ai-rules](../../.claude/rules/ai-rules.md) 「main 머지와 승인」).
 - PR 본문 「AI 사용」 칸에 쓴 스킬·에이전트 이름을 적는다 ([AI_에이전트](AI_에이전트.md) 5장 — 석 달 미사용 공동 스킬 삭제의 근거).
 
 ## 4. 개인 스킬 (선택)

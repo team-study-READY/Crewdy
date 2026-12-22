@@ -22,12 +22,12 @@ reviews:
     - path: "**/*"
       instructions: |
         규칙 원본은 docs/04-development/개발규칙.md 1장 10개다. 특히 본다.
-        - 기획안(docs/02-planning) 9장 Must 밖 기능, 16장 미정 사항을 임의로 정한 코드.
+        - 기획안(docs/02-planning) 9장 Must 밖 기능, 기획안 16장·기술스택 9장 미정 사항을 임의로 정한 코드.
         - 비밀값, .env, 실제 개인정보. 예시 번호는 010-0000-0000.
     - path: "backend/**"
       instructions: |
-        - 소속(membership) 확인 없이 경로의 academyId를 쓰는 곳, 요청 본문의 academy_id를 믿는 곳. 다른 학원 자원에 403을 주는 곳(404여야 함). (D-011)
-        - 학생 역할 응답 DTO에 다른 학생의 accountId·membershipId·실명·연락처가 있는 곳. AliasResolver를 moderation 밖에서 부르는 곳.
+        - 소속(membership) 확인 없이 경로의 academyId를 쓰는 곳, 요청 본문의 academy_id를 믿는 곳. 다른 학원 자원에 403을 주는 곳(404여야 함). STOMP 구독·전송에 소속·채널 멤버 검사가 없는 곳. (D-011)
+        - 학생 역할 응답 DTO·STOMP 메시지·푸시에 다른 학생의 accountId·membershipId·실명·연락처가 있는 곳. AliasResolver를 moderation 밖에서 부르는 곳.
         - 다른 도메인의 Entity·Repository·Service 직접 import (api 패키지만 허용).
         - 상태를 바꾸면서 *_history에 기록하지 않는 곳, 이전 값을 덮어쓰는 UPDATE.
         - LocalDateTime.now()·Instant.now() 직접 호출 (Clock 주입).

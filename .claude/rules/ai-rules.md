@@ -21,7 +21,7 @@
 
 | 등급 | 대상 |
 | --- | --- |
-| **L3** | `db/migration`, 인증·토큰·`SecurityConfig`, 권한(역할·403), **익명 매핑·학생용 응답 DTO**, 학원 격리(소속 확인 필터·`academy_id` 조건), 개인정보(실명·연락처·채팅 원문·파기), `.github/`, `scripts/`(검사 스크립트), `.claude/settings.json`·`.claude/rules/` |
+| **L3** | `db/migration`, 인증·토큰·`SecurityConfig`, 권한(역할·403), **익명 매핑·학생용 응답 DTO(STOMP 메시지·푸시 포함)**, 학원 격리(소속 확인 필터·`academy_id` 조건·STOMP 구독 검사), 개인정보(실명·연락처·채팅 원문·파기), 집계로 개인이 드러날 수 있는 곳(대시보드·리포트 응답, AI에 보내는 값), `.github/`, `scripts/`(검사 스크립트), `.claude/settings.json`·`.claude/rules/` |
 | **L2** | `.claude/skills/`·`agents/`의 호출 조건·절차, Controller·DTO·ErrorCode, 상태 전이·이력, 배치, 멱등·잠금, 지표 SQL, FE `api.ts`·`queries.ts`·`types.ts` |
 | **L1** | 화면 한 곳의 문구·배치, README, 국소적인 일반 코드 |
 | **L0** | 오타·주석·링크 |
@@ -37,9 +37,10 @@
 | --- | --- |
 | 마이그레이션 | 빈 DB 새 설치, 같은 DB 재실행(up to date), 머지된 파일 미수정 |
 | 인증 | 401(없음·만료·위조·`token_version` 불일치), 비밀번호 변경 후 이전 토큰 401 |
-| 권한 | 역할별 허용·거부가 기획안 8장 표와 같은지 |
-| 익명·개인정보 | 학생 역할 응답 JSON에 `accountId`·`membershipId`·실명·연락처 없음, 로그에 없음 |
-| 학원 격리 | 학원 B에만 소속된 계정으로 A 경로·A의 id → 404, A 데이터 변화 없음 |
+| 권한 | 역할별 허용·거부가 기획안 8장 표와 같은지. 표에 없는 역할(조교)은 정하지 않고 ❓로 묻는다 |
+| 익명·개인정보 | 학생 역할 응답 JSON·STOMP 메시지·푸시에 다른 학생의 `accountId`·`membershipId`·실명·연락처 없음, 로그에 없음 |
+| 집계·AI | 5명 미만 칸은 숫자를 숨김(D-008), `report`가 원문 테이블을 읽지 않음, AI에는 그룹 집계 수치만 (기획안 4장 원칙 5·5-5, 개발규칙 3장, 기술스택 6장) |
+| 학원 격리 | 학원 B에만 소속된 계정으로 A 경로·A의 id → 404, A 데이터 변화 없음. STOMP로 A 채널 구독·전송 → 거부 |
 | CI·settings | 검사가 약해지지 않았는지 |
 
 ## 에이전트·스킬
@@ -49,7 +50,7 @@
 | 언제 | 무엇 |
 | --- | --- |
 | 이슈 구현·버그 수정 | `ready-issue-coder` 스킬 |
-| diff에 Controller·DTO·ErrorCode·`api.ts`·`types.ts`·`mocks/` | `ready-contract-checker` 에이전트 |
+| diff에 Controller·DTO·ErrorCode·STOMP 메시지·푸시·`api.ts`·`types.ts`·`mocks/` | `ready-contract-checker` 에이전트 |
 | L2·L3 PR 직전 (L1 선택) | `ready-pr-reviewer` 에이전트 |
 | 기획안 → 이슈 초안 | `/ready-issue-splitter` (사람이 부를 때만) |
 | 마일스톤 릴리스(`develop` → `main`, `v*` 태그) 전 | `ready-release-check` 스킬 (읽기만, 릴리스 PR·태그는 사람) |
@@ -97,7 +98,7 @@
 - 폴더 구조 전면 변경, 라이브러리 교체, 의존성 대량 업데이트, formatter 전체 적용
 - API 계약·DB 스키마·권한 정책 변경 (문서 PR이 함께 있어야 한다)
 - 결정기록의 확정(✅) 결정 수정, 🟡를 ✅로 바꾸기
-- 기획안 16장 미정 사항을 코드로 정해 버리기
+- 기획안 16장·기술스택 9장 미정 사항, 열린 `decision` 이슈를 코드로 정해 버리기
 - 테스트를 통과시키려고 검증·보안·ArchUnit 규칙을 끄거나 약하게 바꾸기
 
 ## 문서

@@ -28,7 +28,7 @@
 ```
 
 - 기본 브랜치는 `develop`, `main`은 운영 배포본. 둘 다 보호 브랜치(관리자에게도 적용, 대화 해결 필수)이고 직접 push하지 않는다 (D-014).
-- 자기 작업은 자기가 승인하지 않는다. `main` 머지·태그·레포 설정은 형상관리자 김예린(대행 양다연), 형상관리자 작업의 승인은 PM 최은정 (CONTRIBUTING 7장, D-015).
+- 자기 작업은 자기가 승인하지 않는다. `main` 머지·태그·레포 설정은 형상관리자 김예린(대행 양다연), 형상관리자 작업의 승인은 PM 최은정(부재 시 `develop` PR만 양다연 대행) (CONTRIBUTING 7장, D-015).
 - 릴리스 PR(`develop` → `main`)은 Draft로 늘 열려 있고, 마일스톤이 끝나면 Ready for review로 바꾼다. `main` → `develop` 역머지는 하지 않는다 — GitHub가 「develop is N commits behind main」이라고 보여 줘도 릴리스 머지 커밋뿐이라 PR을 만들지 않는다 (CONTRIBUTING 2-2).
 - 브랜치·커밋·PR·릴리스 규칙: [CONTRIBUTING.md](CONTRIBUTING.md)
 - AI(Claude Code)로 작업할 때: [CLAUDE.md](CLAUDE.md), [.claude/rules](.claude/rules), [AI_시작하기](docs/04-development/AI_시작하기.md), [AI_에이전트](docs/04-development/AI_에이전트.md)

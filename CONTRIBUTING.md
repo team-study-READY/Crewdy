@@ -96,6 +96,7 @@ PY
 | 주 형상관리자 | 김예린 (`paaaraaaeaaa`, DevOps·릴리스) | 릴리스 PR 생성·`main` 머지·태그, 상시 Draft 릴리스 PR(2-2), 레포 설정·보호 규칙, `.github/`·`.claude/` 리뷰 |
 | 대행 형상관리자 | 양다연 (`yang7493`, QA) | 주 형상관리자가 없을 때 같은 일을 대행한다. 주 형상관리자보다 넓은 권한은 없다 |
 | 교차 검토자 | 최은정 (`eunjung01230`, PM) | 형상관리자가 작성·수행한 작업을 승인한다 |
+| 교차 검토 대행 | 양다연 (`yang7493`, QA). 양다연이 작성한 PR이면 김예린 | PM이 부재중일 때 `develop` PR의 승인을 대행한다 (아래 「PM 부재」) |
 
 **현재 형상관리자: 김예린** (대행 아님). 대행을 시작·끝낼 때 PM 확인을 이슈에 남기고 이 줄을 고친다. 대행이 끝나면 대행자가 그동안의 결정·머지·설정 변경을 이슈에 인계 메모로 남긴다.
 
@@ -103,17 +104,19 @@ PY
 
   | 작성·수행한 사람 | 승인하는 사람 |
   | --- | --- |
-  | 형상관리자(주·대행) | PM |
+  | 형상관리자(주·대행) | PM. PM이 부재중이면 교차 검토 대행 (`develop` PR만) |
   | PM | 형상관리자 |
   | 그 밖의 팀원 | 아무 팀원 1명. `.github/`·`.claude/`는 형상관리자 |
   | 위 사람이 공동 작성 등으로 독립적이지 않음 | 작성에 참여하지 않은 다른 팀원 |
+
+  **PM 부재:** 작성자가 PR 댓글에 PM 부재와 대행 승인자를 남기고 대행 승인자를 리뷰어로 지정한다. 대행 승인자는 그 PR의 작성에 참여하지 않은 사람이어야 하고, 승인할 때 대행임을 적는다. PM은 복귀하면 대행으로 승인된 PR을 확인하고, 고칠 것은 새 PR로 고친다. **`main` 릴리스 PR은 대행하지 않고 PM을 기다린다.**
 
   L3(ai-rules)는 그 영역 담당 리뷰를 더한다. CI ✅·`ready-pr-reviewer`·CodeRabbit은 사람의 승인을 대신하지 않는다.
 - **GitHub 설정 (형상관리자가 관리):**
   - `main`: 머지(push) 허용 = 주 형상관리자 + 대행 형상관리자. PR 필수, 승인 1명, 새 커밋이 오면 승인 무효, 대화 해결 필수, **관리자에게도 적용**, force push·삭제 금지, Merge commit만.
   - `develop`: PR 필수, 승인 1명, 새 커밋이 오면 승인 무효, 대화 해결 필수, **관리자에게도 적용**, force push·삭제 금지, Squash만. 머지는 승인한 팀원 누구나.
   - 장치: 머지 방식은 ruleset(D-014, 우회 없음). **머지할 수 있는 사람·관리자 적용·대화 해결은 classic branch protection** — `main`의 Restrict who can push(사용자 = 주·대행 형상관리자), Do not allow bypassing(enforce admins), Require conversation resolution. 바꾼 뒤 형상관리자가 `gh api …/branches/main/protection`·`…/rulesets`를 조회해 이 절과 맞는지 이슈에 남긴다.
-  - 리뷰 요청 자동 지정은 [CODEOWNERS](.github/CODEOWNERS). 코드 담당은 개발 분담(#26)이 정해지면 채운다. 형상관리자 본인 PR은 CODEOWNERS가 본인을 가리키므로 **PM을 리뷰어로 직접 지정**한다.
+  - 리뷰 요청 자동 지정은 [CODEOWNERS](.github/CODEOWNERS). 코드 담당은 개발 분담(#26)이 정해지면 채운다. 형상관리자 본인 PR은 CODEOWNERS가 본인을 가리키므로 **PM을 리뷰어로 직접 지정**한다 (PM 부재 시 교차 검토 대행).
 - AI는 형상관리자가 아니다. AI가 `main`에 머지하는 조건은 [ai-rules](.claude/rules/ai-rules.md) 「main 머지와 승인」.
 
 ## 8. 처음 받았을 때

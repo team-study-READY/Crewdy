@@ -1,11 +1,11 @@
 ---
 name: ready-release-check
-description: READY 마일스톤 릴리스 전에 develop → main 릴리스 PR을 열고 운영 태그(`v*`)를 붙여도 되는지 점검한다(CONTRIBUTING 2-2, 기술스택 7장). main에 없는 develop 커밋·PR, 반쯤 켜진 기능, 범위 위반, CI·의존성 경고, 마이그레이션·되돌리기 SQL, 배포 보안(CSP·actuator·시연 기능), dev 서버 확인 순서, 롤백 준비를 모아 Go / 조건부 / No-go 보고서와 릴리스 PR 본문·태그 명령 초안을 만든다. 읽기만 하고 PR 머지·태그·push·배포는 하지 않는다. "릴리스 점검", "main 머지 전", "배포 전 확인", "운영 올려도 돼?", "마일스톤 끝", "Go/No-go"이면 이 스킬을 쓴다.
+description: READY 릴리스 전에 develop → main 릴리스 PR을 열고 운영 태그(`v*`)를 붙여도 되는지 점검한다(CONTRIBUTING 2-2, 기술스택 7장). main에 없는 develop 커밋·PR, 반쯤 켜진 기능, 범위 위반, CI·의존성 경고, 마이그레이션·되돌리기 SQL, 배포 보안(CSP·actuator·시연 기능), dev 서버 확인 순서, 롤백 준비를 모아 Go / 조건부 / No-go 보고서와 릴리스 PR 본문·태그 명령 초안을 만든다. 읽기만 하고 PR 머지·태그·push·배포는 하지 않는다. "릴리스 점검", "main 머지 전", "배포 전 확인", "운영 올려도 돼?", "기획안 1.0 머지", "Go/No-go"이면 이 스킬을 쓴다.
 ---
 
 # READY 릴리스 점검 (develop → main → 운영 태그)
 
-기능 PR은 `develop`에 Squash로 들어가 dev 서버에 배포되고, 마일스톤이 끝나면 **`develop` → `main` 릴리스 PR**(Merge commit)을 머지한 뒤 **`v*` 태그로 운영 배포**한다 (D-014, CONTRIBUTING 2-2, 기술스택 7장). 이 스킬은 "이번 `develop`을 운영에 올려도 되는가"를 본다. Go/No-go 판단은 QA(PR 코멘트), 릴리스 PR 승인은 CONTRIBUTING 7장 「자기 작업은 자기가 승인하지 않는다」, 릴리스 PR 생성·태그·배포는 형상관리자가 한다. 이 스킬은 근거만 모은다.
+기능 PR은 `develop`에 Squash로 들어가 dev 서버에 배포되고, 기획안의 큰 버전이 확정되거나 주요 흐름 하나가 완성되면 **`develop` → `main` 릴리스 PR**(Merge commit)을 머지한다. **운영에 배포할 때만 `v*` 태그**를 붙인다 (D-014, D-029, CONTRIBUTING 2-2, 기술스택 7장). 이 스킬은 "이번 `develop`을 운영에 올려도 되는가"를 본다. Go/No-go 판단은 QA(PR 코멘트), 릴리스 PR 승인은 CONTRIBUTING 7장 「자기 작업은 자기가 승인하지 않는다」, 릴리스 PR 생성·태그·배포는 형상관리자가 한다. 이 스킬은 근거만 모은다.
 
 ❓ 태그 이름 형식(예: `v0.1.0`)과 운영 배포 워크플로는 아직 문서에 없다 (#29). 없으면 "미정"으로 보고하고 지어내지 않는다.
 
@@ -18,9 +18,19 @@ git describe --tags --abbrev=0 --match 'v*' origin/main 2>/dev/null   # 지난 �
 gh pr list --state merged --base develop --limit 200 --json number,title,body,labels,mergedAt,milestone
 ```
 
-`origin/main..origin/develop`에 있는 커밋의 PR만 본다. 마일스톤이 붙은 이슈가 아직 열려 있으면 「확인 필요」에 적는다. 첫 릴리스가 아니면 `main`과 `develop` 사이에 `main`에만 있는 커밋(릴리스 머지 커밋 말고)이 없어야 한다 — 있으면 누군가 `main`에 직접 넣은 것이다.
+`origin/main..origin/develop`에 있는 커밋의 PR만 본다. CONTRIBUTING 2-2 「언제」의 어느 기준으로 여는 릴리스인지 적고, 그 기준에 걸린 이슈가 아직 열려 있으면 「확인 필요」에 적는다. 첫 릴리스가 아니면 `main`과 `develop` 사이에 `main`에만 있는 커밋(릴리스 머지 커밋 말고)이 없어야 한다 — 있으면 누군가 `main`에 직접 넣은 것이다.
+
+**운영에 배포할 때(`v*` 태그를 붙일 때)는 범위를 다르게 잡는다.** 태그 없이 머지한 코드가 빠지지 않도록 `main..develop`이 아니라 **지난 `v*` 태그부터 이번에 배포할 커밋까지**를 본다. 지난 태그가 없으면 그 커밋까지의 전체 이력이다. 이미 `main`에 있는 커밋에 태그만 붙일 때도 같고, 이때는 A~H와 2장을 모두 본다.
 
 ## 1. 점검 항목
+
+**배포하지 않는 문서 릴리스**는 D·E·H와 2장을 「해당 없음」으로 적고, 3장 명령 초안에서 태그 명령을 뺀다. 아래를 **모두** 만족할 때만이다. 하나라도 아니면 A~H와 2장을 모두 본다.
+
+- `v*` 태그를 붙이지 않는다.
+- `git diff --name-only origin/main...origin/develop`에 `backend/`·`frontend/`·`ai/`가 없다.
+- 배포 워크플로·Dockerfile·Compose·인프라 파일도 없다.
+
+`.github/`·`scripts/`가 바뀌었으면 목록을 「확인 필요」에 적는다.
 
 | # | 무엇 | 어떻게 | 막는가 |
 | --- | --- | --- | --- |
@@ -52,7 +62,7 @@ query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){
 ## 3. 출력
 
 ```markdown
-# 릴리스 점검: <태그 후보> (YYYY-MM-DD) · 범위 origin/main..<develop 커밋> (지난 태그 <PREV>)
+# 릴리스 점검: <태그 후보> (YYYY-MM-DD) · 범위 <머지만: origin/main..develop 커밋 / 배포: 지난 태그..배포할 커밋> (지난 태그 <PREV>)
 
 ## 판정: Go / 조건부 / No-go
 한 줄 이유 (1장 표에서 「막음」이 된 항목이 하나라도 있으면 → No-go, 사람 판단만 남음 → 조건부, 모두 깨끗 → Go)
@@ -72,15 +82,16 @@ query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){
 (사용자에게 보이는 변화만, 포함 PR 제목에서)
 
 ## 릴리스 PR 본문 초안
-제목: chore(release): <마일스톤> <태그 후보>
+제목: chore(release): 기획안 v1.0 또는 chore(release): <흐름 이름> (운영에 배포하면 뒤에 태그 후보)
 - 판정, 포함 PR 목록(`Refs #n`, **Closes 쓰지 않음**), 해결한 막는 항목, 미룬 지적과 사유
 
 ## 릴리스 PR · 태그 명령 (형상관리자가 실행)
 gh pr list --base main --head develop --state open     # 늘 열려 있는 Draft 릴리스 PR 번호 (CONTRIBUTING 2-2)
-# 열린 PR이 없을 때만: gh pr create --base main --head develop --title "chore(release): <마일스톤> <태그>" --body-file release.md
-gh pr edit <번호> --title "chore(release): <마일스톤> <태그>" --body-file release.md
+# 열린 PR이 없을 때만: gh pr create --base main --head develop --title "<위 제목>" --body-file release.md
+gh pr edit <번호> --title "<위 제목>" --body-file release.md
 gh pr ready <번호>      # 이미 Ready면 건너뜀
 # QA Go/No-go 코멘트 + 승인(CONTRIBUTING 7장, 형상관리자가 연 PR은 PM) + CI ✅ 확인 뒤 Merge commit으로 머지
+# 아래는 운영에 배포할 때만 (배포하지 않으면 여기서 끝)
 git switch main && git pull --ff-only
 git tag -a <태그> -m "<요약>"
 git push origin <태그>          # 운영 배포가 시작된다

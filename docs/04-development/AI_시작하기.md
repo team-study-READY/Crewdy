@@ -40,7 +40,7 @@
 | PR 올리기 전 | "ready-pr-reviewer로 점검해줘" | 읽기 전용 에이전트 — L2·L3는 **필수** ([ai-rules](../../.claude/rules/ai-rules.md) 작업 등급) |
 | 남의 PR 리뷰 | "#40 리뷰해줘" | `ready-pr-review` 스킬 |
 | 기획안 → 이슈 초안 | `/ready-issue-splitter` 로만 | 초안만, 이슈 생성은 사람 |
-| 마일스톤 릴리스 전 | "릴리스 점검해줘" | `ready-release-check` — Go/No-go·릴리스 PR 본문 초안, 태그·머지는 사람 |
+| `main` 릴리스 전 | "릴리스 점검해줘" | `ready-release-check` — Go/No-go·릴리스 PR 본문 초안, 태그·머지는 사람 |
 
 - 스킬은 요청 내용을 보고 Claude가 고른다. 이름을 꼭 말하지 않아도 된다 (`ready-issue-splitter`만 `/` 명령으로).
 - **Claude가 묻는 것:** 커밋·push·PR·이슈 생성·수정·댓글·닫기, 태그·라벨, rebase, `gh api` 쓰기, 레포·워크플로 설정. 매번 확인을 받는 게 정상이다.

@@ -16,7 +16,7 @@
 | 알고 싶은 것 | 문서 |
 | --- | --- |
 | 무엇을 왜 만드나 | [통합 기획안](docs/02-planning/학원%20스터디%20SaaS%20통합%20기획안.md) |
-| 시장·경쟁 서비스 | [시장조사](docs/01-overview/시장조사.md), [유사서비스조사](docs/01-overview/유사서비스조사.md), [학원피드백요청](docs/02-planning/학원피드백요청.md) |
+| 시장·경쟁 서비스 | [시장조사](docs/01-overview/시장조사.md), [학원피드백요청](docs/02-planning/학원피드백요청.md) |
 | 도구·버전·구조 | [기술스택](docs/01-overview/기술스택.md), [아키텍처](docs/01-overview/아키텍처.html) |
 | 코드 규칙·결정 | [개발규칙](docs/04-development/개발규칙.md), [결정기록](docs/04-development/결정기록.md) |
 | 이전 프로젝트에서 깨진 것·막혔을 때 | [회고_교훈](docs/04-development/회고_교훈.md), [트러블슈팅](docs/04-development/트러블슈팅.md) |

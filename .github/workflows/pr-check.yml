@@ -70,7 +70,7 @@ jobs:
           else echo "::notice::origin/main 없음 — 건너뛰지 않고 모든 커밋을 검사"; fi
           echo "검사할 커밋: $(git rev-list --count "$BASE_SHA..$HEAD_SHA" "${not[@]}") / PR 범위 $(git rev-list --count "$BASE_SHA..$HEAD_SHA")"
           text+=$'\n'$(git log --format='%B%n%an <%ae>%n%cn <%ce>' "$BASE_SHA..$HEAD_SHA" "${not[@]}")
-          pattern='co-authored-by:.*(claude|anthropic)|noreply@anthropic\.com|generated with \[?claude'
+          pattern='co-authored-by:.*(claude|anthropic|copilot|cursor|codex|openai|chatgpt|gemini|devin-ai|devin@cognition)|noreply@anthropic\.com|cursoragent@cursor\.com|noreply@openai\.com|<([0-9]+\+)?(copilot|[a-z0-9-]*(claude|copilot|codex|gemini|devin-ai)[a-z0-9-]*\[bot\])@users\.noreply\.github\.com>|generated with \[?claude'
           if printf '%s\n' "$text" | grep -Eiq "$pattern"; then
             printf '%s\n' "$text" | grep -Ein "$pattern" | head -5
             echo "::error::커밋 또는 PR 본문에 AI 공동 작성자 표기가 있습니다. 지우고 다시 push하세요 (본문은 편집, 커밋은 새 커밋으로 되돌리기 어렵다면 PR을 다시 여세요)."; exit 1

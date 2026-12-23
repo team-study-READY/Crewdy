@@ -3,7 +3,7 @@
 # - job 이름(docs · frontend · backend)은 develop·main 보호 규칙의 필수 status check 이름과 같아야 한다.
 # - frontend/package.json · backend/build.gradle.kts 가 아직 없으면 그 job은 "건너뜀"을 출력하고 통과한다(뼈대 단계).
 #   스캐폴딩하면 같은 job이 자동으로 실제 검사를 시작한다.
-# - 비밀값을 쓰지 않는다. 백엔드 DB 테스트는 Testcontainers(러너의 Docker)로 PostgreSQL을 띄운다.
+# - 비밀값을 쓰지 않는다. 백엔드 DB 테스트는 Testcontainers(러너의 Docker)로 MySQL을 띄운다 (D-016).
 name: ci
 
 on:
@@ -50,7 +50,7 @@ jobs:
       - uses: pnpm/action-setup@v6
         if: steps.detect.outputs.exists == 'true'
         with:
-          package_json_file: frontend/package.json   # workspace 루트. "packageManager": "pnpm@10.x" 로 버전 고정
+          package_json_file: frontend/package.json   # workspace 루트. "packageManager": "pnpm@12.x" 로 버전 고정
       - uses: actions/setup-node@v4
         if: steps.detect.outputs.exists == 'true'
         with:

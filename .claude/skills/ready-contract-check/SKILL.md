@@ -1,6 +1,6 @@
 ---
 name: ready-contract-check
-description: READY의 API 계약을 대조한다. 백엔드 Controller·DTO·ErrorCode와 프론트 features/*/api.ts·types.ts, STOMP 메시지가 서로(그리고 API 명세 문서가 생기면 명세와) 같은지, 학생용 응답·메시지에 들어가면 안 되는 키가 없는지 본다. 고치지 않고 어긋난 곳만 표로 보고한다. diff에 Controller·DTO·ErrorCode·STOMP 메시지·푸시·api.ts·types.ts·mocks/가 있을 때, BE·FE를 처음 연결했을 때, 기능 묶음이 끝났을 때 쓴다. "API 계약 점검", "프론트랑 백 안 맞아", "필드 이름 달라"이면 이 스킬을 쓴다.
+description: READY의 API 계약을 대조한다. 백엔드 Controller·DTO·ErrorCode와 프론트 features/*/api.ts·types.ts, STOMP 메시지가 서로(그리고 API 명세 문서가 생기면 명세와) 같은지, 수강생용 응답·메시지에 들어가면 안 되는 키가 없는지 본다. 고치지 않고 어긋난 곳만 표로 보고한다. diff에 Controller·DTO·ErrorCode·STOMP 메시지·푸시·api.ts·types.ts·mocks/가 있을 때, BE·FE를 처음 연결했을 때, 기능 묶음이 끝났을 때 쓴다. "API 계약 점검", "프론트랑 백 안 맞아", "필드 이름 달라"이면 이 스킬을 쓴다.
 ---
 
 # READY API 계약 점검
@@ -8,7 +8,7 @@ description: READY의 API 계약을 대조한다. 백엔드 Controller·DTO·Err
 ## 기준
 
 - **API 명세 문서는 아직 없다 ❓.** 생기기 전까지는 백엔드를 기준으로 프론트를 대조하고, 서로 다른 곳은 "어느 쪽이 맞는지 ❓"로 둔다. 명세가 생기면 명세가 기준이고 코드에 맞춰 명세를 고치지 않는다.
-- 응답 키 규칙은 문서가 기준이다: 학생 역할 응답(REST·STOMP·푸시)에 다른 학생의 `accountId`·`membershipId`·실명·연락처가 없다 (D-004, 개발규칙 1장 2번).
+- 응답 키 규칙은 문서가 기준이다: 수강생 역할 응답(REST·STOMP·푸시)에 다른 수강생의 `accountId`·`membershipId`·실명·연락처·점수·풀이·질문이 없다 (D-004, 개발규칙 1장 2번).
 
 ## 볼 곳
 

@@ -19,10 +19,10 @@
 
 | 대상 | 형식 | 예 |
 | --- | --- | --- |
-| 브랜치 | `종류/이슈번호-영문-요약` | `feat/12-group-auto-close` |
-| 커밋·PR 제목 | `종류(범위): 한국어 요약 (#이슈)` | `feat(be): 종료일 지난 그룹 자동 해산 (#12)` |
+| 브랜치 | `종류/이슈번호-영문-요약` | `feat/12-quiz-submit` |
+| 커밋·PR 제목 | `종류(범위): 한국어 요약 (#이슈)` | `feat(be): 퀴즈 제출과 채점 (#12)` |
 | 종류 | `feat` `fix` `docs` `refactor` `test` `chore` `design` | |
-| 범위 | `be` `fe` `docs` `ci` 또는 도메인 (`study`, `chat` …) | |
+| 범위 | `be` `fe` `docs` `ci` 또는 도메인 (`material`, `learning` …) | |
 
 PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **PR 제목이 그대로 `develop`의 커밋 메시지**가 된다.
 
@@ -32,7 +32,7 @@ PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **P
 
 | 상황 | 하는 법 |
 | --- | --- |
-| 한 이슈를 BE·FE 또는 여러 단계로 나눔 | 브랜치를 PR마다 따로: `feat/12-be-close-batch`, `feat/12-fe-close-notice`. 같은 이슈 번호를 쓴다 |
+| 한 이슈를 BE·FE 또는 여러 단계로 나눔 | 브랜치를 PR마다 따로: `feat/12-be-quiz-submit`, `feat/12-fe-quiz-result`. 같은 이슈 번호를 쓴다 |
 | 이슈를 닫지 않는 중간 PR | 본문 첫 줄 `Refs #12` |
 | 이슈를 끝내는 마지막 PR | 본문 첫 줄 `Closes #12` → 머지되면 이슈가 닫힌다 |
 | 머지된 브랜치에서 이어서 작업 | **하지 않는다.** Squash 뒤의 브랜치를 다시 쓰면 이미 들어간 커밋이 다음 PR에 또 나오고 충돌한다. 최신 `develop`에서 새 브랜치를 딴다 |

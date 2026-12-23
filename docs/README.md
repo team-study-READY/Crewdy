@@ -35,9 +35,9 @@
 | --- | --- |
 | 도메인 목록 | [domains/README](02-planning/domains/README.md) (🟡 가안: 도메인별 기능·패키지) |
 | D01 계정·기관 | `domains/D01_계정_기관.md` |
-| D02 스터디 | `domains/D02_스터디.md` |
+| D02 AI 학습 콘텐츠 | `domains/D02_AI학습콘텐츠.md` |
 | D03 커뮤니케이션 | `domains/D03_커뮤니케이션.md` |
-| D04 학습·질문 | `domains/D04_학습_질문.md` |
+| D04 학습 | `domains/D04_학습.md` |
 | D05 기관 운영·분석 | `domains/D05_기관운영_분석.md` |
 
 ## 03-design — 설계 (아직 문서 없음)

@@ -24,7 +24,7 @@ jobs:
         run: |
           re='^(feat|fix|docs|refactor|test|chore|design)(\([a-z0-9,-]+\))?: .+'
           if ! [[ "$TITLE" =~ $re ]]; then
-            echo "::error::PR 제목은 '종류(범위): 요약 (#이슈)' 형식이어야 합니다. 예: feat(be): 종료일 지난 그룹 자동 해산 (#12)"; exit 1
+            echo "::error::PR 제목은 '종류(범위): 요약 (#이슈)' 형식이어야 합니다. 예: feat(be): 퀴즈 제출과 채점 (#12)"; exit 1
           fi
       - name: main에는 develop 릴리스 PR만 (CONTRIBUTING 2-2, D-014)
         if: github.event.pull_request.base.ref == 'main'
@@ -45,7 +45,7 @@ jobs:
           fail=0
           re='^(feat|fix|docs|refactor|test|chore|design)/[0-9]+-[a-z0-9-]+$'
           if ! [[ "$HEAD_REF" =~ $re ]] && [[ "$HEAD_REF" != revert-* ]]; then
-            echo "::error::브랜치 이름은 '종류/이슈번호-영문-요약' 형식이어야 합니다. 예: feat/12-group-auto-close. 현재: $HEAD_REF"; fail=1
+            echo "::error::브랜치 이름은 '종류/이슈번호-영문-요약' 형식이어야 합니다. 예: feat/12-quiz-submit. 현재: $HEAD_REF"; fail=1
           fi
           # HTML 주석 안의 참조는 화면에 안 보이므로 지우고 본다
           if ! printf '%s' "$BODY" | perl -0pe 's/<!--.*?-->//gs' | grep -Eqi '(^|[^A-Za-z0-9_])(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?):?[[:space:]]+#[0-9]+'; then
@@ -53,18 +53,24 @@ jobs:
           fi
           exit $fail
       - name: AI 공동 작성자 표기 (ai-rules 「AI는 도구다」)
-        if: github.event.pull_request.base.ref != 'main'
+        # 릴리스 PR(base main)도 검사한다: 그 본문이 main 머지 커밋 메시지가 된다 (#46)
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          # PR 본문 + 모든 커밋 메시지·작성자
-          text=$(gh pr view "$PR" --repo "$REPO" --json body,commits -q '
-            (.body // ""),
-            (.commits[] | (.messageHeadline // ""), (.messageBody // ""),
-              (.authors[]? | ((.name // "") + " <" + (.email // "") + ">")))')
-          pattern='co-authored-by:.*(claude|anthropic)|noreply@anthropic\.com|generated with \[?claude'
+          # PR 본문 + 커밋 메시지·작성자.
+          # main에 이미 들어간 커밋(origin/main의 조상)은 force push 없이 고칠 수 없어 건너뛴다 (#46). 새 커밋은 모두 검사한다.
+          # 실패하면 대입이 실패해 단계도 실패한다 (fail-closed).
+          text=$(gh pr view "$PR" --repo "$REPO" --json body -q '.body // ""')
+          not=()
+          if git rev-parse -q --verify origin/main >/dev/null; then not=(--not origin/main)
+          else echo "::notice::origin/main 없음 — 건너뛰지 않고 모든 커밋을 검사"; fi
+          echo "검사할 커밋: $(git rev-list --count "$BASE_SHA..$HEAD_SHA" "${not[@]}") / PR 범위 $(git rev-list --count "$BASE_SHA..$HEAD_SHA")"
+          text+=$'\n'$(git log --format='%B%n%an <%ae>%n%cn <%ce>' "$BASE_SHA..$HEAD_SHA" "${not[@]}")
+          pattern='co-authored-by:.*(claude|anthropic|copilot|cursor|codex|openai|chatgpt|gemini|devin-ai|devin@cognition)|noreply@anthropic\.com|cursoragent@cursor\.com|noreply@openai\.com|<([0-9]+\+)?(copilot|[a-z0-9-]*(claude|copilot|codex|gemini|devin-ai)[a-z0-9-]*\[bot\])@users\.noreply\.github\.com>|generated with \[?claude'
           if printf '%s\n' "$text" | grep -Eiq "$pattern"; then
             printf '%s\n' "$text" | grep -Ein "$pattern" | head -5
             echo "::error::커밋 또는 PR 본문에 AI 공동 작성자 표기가 있습니다. 지우고 다시 push하세요 (본문은 편집, 커밋은 새 커밋으로 되돌리기 어렵다면 PR을 다시 여세요)."; exit 1

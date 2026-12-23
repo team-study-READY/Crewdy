@@ -50,8 +50,17 @@
   .box h3 { color: var(--wood); font-size: 22px; font-weight: 600; margin-bottom: 10px; }
   .box p { color: var(--sub); font-size: 14px; white-space: nowrap; line-height: 1.65; }
 
+  .servers { display: flex; flex-direction: column; }
+  .servers .col:first-child { flex: 1; }
+  .link { display: flex; justify-content: center; gap: 26px; padding: 10px 0; font-size: 15px; font-weight: 600; }
+  .title.small { font-size: 24px; }
+  .title.small small { color: var(--sub); font-size: 15px; font-weight: 400; }
+  .row.site { background: #fff; border: 1px dashed var(--muted); line-height: 1.5; margin-top: auto; }
+
   .store { display: flex; flex-direction: column; gap: 14px; }
   .store .col .body { gap: 8px; }
+  .store .ext { flex: 1; }
+  .store .ext .body { justify-content: center; }
   .db { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; align-items: center; }
   .db svg { grid-row: span 2; }
   .db strong { font-size: 22px; font-weight: 600; }
@@ -83,7 +92,7 @@
 <main class="slide">
   <p class="kicker">02 · PROJECT STRUCTURE / ARCHITECTURE</p>
   <h1>READY의 서비스 구조와 기술 스택</h1>
-  <p class="lead">교육기관 특화 학습 협업 SaaS. 기관·스터디·개인 세 워크스페이스를 PWA · API · DB가 연결하고, 학원별 분리와 익명성을 서버에서 보장합니다.</p>
+  <p class="lead">성인 대상 학원용 AI 학습관리 플랫폼. 강사의 자료로 필요할 때 AI가 학습 콘텐츠를 만들고, 학원별 분리와 개인정보 보호는 Spring 서버 한 곳에서 지킵니다.</p>
 
   <p class="legend"><span class="req">브라운 화살표 요청 · 조회 · 저장</span><span class="res">그린 화살표 응답 · 실시간 · 푸시</span><span class="dev">점선 개발 계약 · 검증</span></p>
 
@@ -92,9 +101,9 @@
     <div class="col">
       <h2>사용자</h2>
       <div class="body">
-        <div class="role"><b>ADMIN</b><strong>학원 관리자</strong><small>초대 코드 · 통계 · 신고</small></div>
-        <div class="role"><b>TEACHER</b><strong>강사 · 조교</strong><small>수업 질문 · 참여 승인</small></div>
-        <div class="role"><b>STUDENT</b><strong>학생 · 스터디장</strong><small>스터디 · 인증 · 기록</small></div>
+        <div class="role"><b>ADMIN</b><strong>학원 관리자</strong><small>강좌 · 집계 · 신고</small></div>
+        <div class="role"><b>TEACHER</b><strong>강사</strong><small>자료 · 학습 현황 · 답변</small></div>
+        <div class="role"><b>STUDENT</b><strong>수강생</strong><small>학습 · 오답 · 질문</small></div>
       </div>
     </div>
 
@@ -111,12 +120,13 @@
           <svg width="40" height="40" viewBox="-11.5 -10.2 23 20.5" aria-hidden="true"><circle r="2.05" fill="#7a4e2d"/><g stroke="#7a4e2d" fill="none"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>
           React 19
         </div>
-        <div class="chips"><span>Vite 7</span><span>TS 5.9</span><span>PWA</span><span>Next.js 공개 사이트</span></div>
-        <div class="row"><em>pages</em>워크스페이스 · 역할별 화면</div>
-        <div class="row"><em>features</em>그룹 · 채팅 · 인증 · 질문</div>
+        <div class="chips"><span>Vite 8</span><span>TS 7</span><span>PWA</span><span>:5173</span></div>
+        <div class="row"><em>pages</em>역할별 화면</div>
+        <div class="row"><em>features</em>학습 · 과제 · 현황 · 질문</div>
         <div class="row"><em>shared</em>공통 UI · API Client</div>
         <div class="row"><em>TanStack Query</em>서버 상태 캐시</div>
-        <div class="row mint">STOMP 실시간 · FCM 푸시</div>
+        <div class="row mint">STOMP 1:1 대화 · FCM 푸시</div>
+        <div class="row site"><em>Next.js 16 :3001</em>공개 사이트<br>정적 파일 배포 · 백엔드를 부르지 않음</div>
       </div>
     </div>
 
@@ -125,22 +135,33 @@
       <div class="res"><svg viewBox="0 0 60 12"><path d="M6 6H58" stroke="currentColor" stroke-width="2.5"/><path d="M8 1L1 6l7 5z" fill="currentColor"/></svg>JSON · WS</div>
     </div>
 
-    <!-- backend -->
+    <!-- backend + ai -->
+    <div class="servers">
     <div class="col">
       <h2>backend | BE</h2>
       <div class="body">
         <div class="title">
           <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2c-6 6 6 8 0 15M22 6c-4 4 4 6 0 11" stroke="#a0612f" stroke-width="2" fill="none"/><path d="M5 23h22c0 7-4 11-11 11S5 30 5 23z" fill="none" stroke="#5a3d28" stroke-width="2.2"/><path d="M27 25c5 0 5 6 0 6" stroke="#5a3d28" stroke-width="2" fill="none"/><path d="M3 37h28" stroke="#5a3d28" stroke-width="2"/></svg>
-          Java 21 · Spring Boot 4.0
+          Spring Boot 4.2 · :8080
         </div>
-        <div class="bar">global &nbsp; Security · JWT · 워크스페이스 소속 검사</div>
+        <div class="bar">global &nbsp; Security · JWT · 학원 소속 검사</div>
         <div class="split">
-          <div class="box"><h3>api</h3><p>기관 · 스터디 · 개인<br>채널 채팅 · 공부 상태<br>질문 · 신고 · 요금제 한도</p></div>
+          <div class="box"><h3>api</h3><p>학원 · 강좌 · 자료<br>퀴즈 채점 · 오답 · 과제<br>1:1 질문 · 신고 · 한도</p></div>
           <div class="mid">event<svg viewBox="0 0 40 12" style="width:34px;height:12px"><path d="M2 6H32" stroke="currentColor" stroke-width="2.5"/><path d="M31 1l7 5-7 5z" fill="currentColor"/></svg></div>
-          <div class="box"><h3>batch</h3><p>D-30·7·1 해산 안내<br>종료일 자동 해산<br>주간 리포트 · 집계</p></div>
+          <div class="box"><h3>batch</h3><p>글자 읽기 · AI 생성 작업<br>유형별 정답률 집계<br>주간 분석 요약</p></div>
         </div>
         <div class="bar mint">JPA · @TenantId 학원 분리 · ShedLock 중복 방지</div>
       </div>
+    </div>
+    <div class="link"><span class="req">↓ 자료 · 수치 (허용 목록만)</span><span class="res">↑ JSON 결과</span></div>
+    <div class="col">
+      <h2>ai | AI 서버</h2>
+      <div class="body">
+        <div class="title small">FastAPI · :8000 <small>Python 3.14 · 내부 전용</small></div>
+        <div class="bar">PDF 글자 추출 · 요약 · 카드 · 퀴즈 · 과제 생성</div>
+        <div class="bar mint">DB에 접속하지 않음 · 상태 없음</div>
+      </div>
+    </div>
     </div>
 
     <div class="arrows spread">
@@ -155,16 +176,16 @@
       <div class="col">
         <h2>데이터 저장소</h2>
         <div class="body">
-          <div class="db"><svg width="40" height="46" viewBox="0 0 40 46"><ellipse cx="20" cy="7" rx="17" ry="5" fill="#eadfd0" stroke="#7a4e2d" stroke-width="2"/><path d="M3 7v32c0 3 8 5 17 5s17-2 17-5V7" fill="#eadfd0" stroke="#7a4e2d" stroke-width="2"/></svg><strong>PostgreSQL 17</strong><small>account · @TenantId · 태그 GIN</small></div>
-          <div class="db"><svg width="40" height="46" viewBox="0 0 40 46"><ellipse cx="20" cy="7" rx="17" ry="5" fill="#f2e1d6" stroke="#8c4a32" stroke-width="2"/><path d="M3 7v32c0 3 8 5 17 5s17-2 17-5V7" fill="#f2e1d6" stroke="#8c4a32" stroke-width="2"/></svg><strong>Redis 7.x</strong><small>Pub/Sub · 공부 상태 · 락</small></div>
-          <div class="db"><svg width="40" height="46" viewBox="0 0 40 46"><path d="M4 8h32l-4 34H8z" fill="#e6ede3" stroke="#3e5a3a" stroke-width="2"/><ellipse cx="20" cy="8" rx="16" ry="4" fill="#e6ede3" stroke="#3e5a3a" stroke-width="2"/></svg><strong>AWS S3</strong><small>인증 사진 · Presigned URL</small></div>
+          <div class="db"><svg width="40" height="46" viewBox="0 0 40 46"><ellipse cx="20" cy="7" rx="17" ry="5" fill="#eadfd0" stroke="#7a4e2d" stroke-width="2"/><path d="M3 7v32c0 3 8 5 17 5s17-2 17-5V7" fill="#eadfd0" stroke="#7a4e2d" stroke-width="2"/></svg><strong>MySQL 9.7 :3306</strong><small>Spring만 접속 · 학원별 분리</small></div>
+          <div class="db"><svg width="40" height="46" viewBox="0 0 40 46"><ellipse cx="20" cy="7" rx="17" ry="5" fill="#f2e1d6" stroke="#8c4a32" stroke-width="2"/><path d="M3 7v32c0 3 8 5 17 5s17-2 17-5V7" fill="#f2e1d6" stroke="#8c4a32" stroke-width="2"/></svg><strong>Redis 8 :6379</strong><small>로그인 토큰 · 요청 제한 · 락</small></div>
+          <div class="db"><svg width="40" height="46" viewBox="0 0 40 46"><path d="M4 8h32l-4 34H8z" fill="#e6ede3" stroke="#3e5a3a" stroke-width="2"/><ellipse cx="20" cy="8" rx="16" ry="4" fill="#e6ede3" stroke="#3e5a3a" stroke-width="2"/></svg><strong>AWS S3</strong><small>강사 원본 자료 · Presigned URL</small></div>
         </div>
       </div>
       <div class="col ext">
         <h2>외부 연동</h2>
         <div class="body">
-          <strong>Claude API · 주간 요약<br>FCM · 해산 안내 · 답변 알림</strong>
-          <small>MVP는 집계 수치만 전송 · AI 학습 지원은 확장</small>
+          <strong>Gemini API ← FastAPI<br>FCM ← Spring</strong>
+          <small>AI 콘텐츠 생성 · 푸시 알림</small>
         </div>
       </div>
     </div>
@@ -176,13 +197,13 @@
     <h4>개발 · 검증 기반</h4>
     <div>docs<br>기획 · 설계 · API 명세</div>
     <div>GitHub Actions · CodeRabbit<br>PR 검사 · 자동 배포</div>
-    <div>Vitest · Playwright<br>JUnit · Testcontainers</div>
+    <div>Vitest · Playwright · pytest<br>JUnit · Testcontainers</div>
     <div>AWS local · dev · prod<br>EC2 · RDS · S3 · CloudFront</div>
-    <div>Prometheus · Grafana<br>장애 알림 → Slack</div>
+    <div>Prometheus :9090<br>Grafana :3000 → Slack</div>
   </section>
   <p class="ai"><b>협업 &nbsp;|</b>&nbsp; Slack · GitHub Projects · Figma · Notion · Claude Code (.claude 팀 공통 규칙)</p>
 
-  <footer><span>TEAM READY / 교육기관 특화 학습 협업 SaaS(가칭) · docs/01-overview/기술스택.md v0.5</span><span>2026-12-21</span></footer>
+  <footer><span>TEAM READY / Crewdy · 성인 대상 학원 AI 학습관리 플랫폼 · docs/01-overview/기술스택.md v0.7</span><span>2026-12-23</span></footer>
 </main>
 <script>
   const fit = () => document.documentElement.style.setProperty('--fit', Math.min(1, (innerWidth - 48) / 1600));

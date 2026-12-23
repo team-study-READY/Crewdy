@@ -9,7 +9,7 @@ description: READY 이슈 하나를 그 범위만큼 구현한다. 분석 → �
 
 ## 1. 분석
 
-1. 이슈: `gh issue view <n>`. 기획안 근거(장), 완료 조건, 이번에 하지 않는 것, 선행 이슈를 뽑는다. 기획안 9장 Must 밖이거나 16장 미정을 정해야 하면 **구현하지 않고 멈춰** 「결정」 이슈를 권한다.
+1. 이슈: `gh issue view <n>`. 기획안 근거(장), 완료 조건, 이번에 하지 않는 것, 선행 이슈를 뽑는다. 기획안 9장 Must 밖이거나 기획안 16장·기술스택 9장 미정이나 열린 `decision` 이슈(`gh issue list --label decision`)를 정해야 하면 **구현하지 않고 멈춘다.** 이미 있는 결정 이슈를 가리키고, 없으면 새 「결정」 이슈를 권한다.
 2. 문서는 관련 절만: 기획안 그 장, 결정기록의 관련 D-xxx, 개발규칙에서 건드릴 층의 장. 문서끼리 다르면 고르지 말고 ❓로 멈춘다.
 3. 기존 코드를 먼저 찾는다: 소속 확인 필터, `ErrorCode`, `Clock`, 이력 테이블, 멱등 필터, `shared/lib/date.ts`, 쿼리 키 팩토리. 같은 규칙을 새로 쓰게 되면 있는 한 곳을 쓴다.
 4. 건드릴 대상으로 등급을 정한다.
@@ -42,7 +42,7 @@ L2·L3는 아래 표, L1은 3~5줄, L0는 한 줄로 알리고 진행.
 
 `.claude/rules/verification.md`대로, 바뀐 쪽만 (CLAUDE.md 「명령」). 그다음:
 
-- diff에 Controller·DTO·ErrorCode·`api.ts`·`types.ts`·`mocks/`가 있으면 `ready-contract-checker`
+- diff에 Controller·DTO·ErrorCode·STOMP 메시지·푸시·`api.ts`·`types.ts`·`mocks/`가 있으면 `ready-contract-checker`
 - L2·L3면 `ready-pr-reviewer` (L1은 선택)
 
 실행하지 못한 검증은 "미검증(이유)". 결과가 없으면 "구현 완료(미검증)"이지 "완료"가 아니다.
@@ -55,6 +55,7 @@ L2·L3는 아래 표, L1은 3~5줄, L0는 한 줄로 알리고 진행.
 - 검증: 실행 · 재사용 · 미검증 (verification.md 형식)
 - PR 전 점검: contract-checker ❌ n / pr-reviewer blocker n · major n / 미실행
 - 남은 위험 · 같은 패턴이 남은 곳 · 문서 수정 필요 여부
+- 못 고친 것 (범위 밖에서 발견, 고치지 않음)
 - ❓ 결정 필요
 
 ## 브랜치 · 커밋 · PR (CONTRIBUTING)

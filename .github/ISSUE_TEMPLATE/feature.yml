@@ -7,7 +7,7 @@ body:
     attributes:
       label: 기획안 근거
       description: 장 번호와 Must/Should. 기획안에 없으면 이 템플릿 대신 「결정」을 쓴다.
-      placeholder: "5-1 자동 해산 (Must)"
+      placeholder: "5-2 퀴즈 (Must)"
     validations:
       required: true
   - type: textarea

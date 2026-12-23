@@ -43,7 +43,7 @@ query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){
 
 [verification](../../rules/verification.md) 경계표를 이번 범위에 맞춰 고른다. 최소:
 
-1. 기획안 11장 흐름 중 이번에 바뀐 것: 초대 코드 가입 → 자료 열기 → 퀴즈 → 오답 복습 / 자료 등록 → 변환 완료 / 질문 → AI 초안 → 답변
+1. 기획안 11장 흐름 중 이번에 바뀐 것: 초대 코드 가입 → 자료 열기 → 퀴즈 만들기 → 풀이 → 오답 복습 / 자료 등록 → 글자 읽기 완료 → 과제 만들기 → 반에 공유 / 질문 → 강사 답변
 2. 학원 B에만 소속된 계정으로 학원 A 경로·A의 id → 404
 3. 학생 계정이 받는 응답 JSON·STOMP 메시지·푸시에 다른 수강생의 `accountId`·`membershipId`·실명·연락처·점수·풀이·질문 없음
 4. 같은 퀴즈를 동시에 두 번 제출 → 1건만 저장

@@ -1,6 +1,6 @@
-# READY · 토익 학원 AI 학습관리 플랫폼 (작업명 Crewdy)
+# Crewdy · 성인 대상 학원 AI 학습관리 플랫폼 (팀 READY)
 
-강사가 수업 자료를 올리면 AI가 요약·카드·퀴즈로 바꾸고, 수강생은 그것으로 공부하고, 강사는 학습 현황과 취약 유형을 보며 1:1로 답한다.
+강사가 수업 자료를 올리면 수강생이 원할 때 AI가 요약·카드·맞춤형 퀴즈를 만들고, 강사는 AI로 과제를 내고 과제 결과와 취약 유형을 보며 1:1로 답한다.
 
 > **지금 단계:** 기획·설계 문서와 협업 규칙까지. 앱 코드는 스캐폴딩 전이고, 그 전에 정할 것은 [`decision` 이슈](https://github.com/team-study-READY/Crewdy/issues?q=is%3Aissue+is%3Aopen+label%3Adecision)에 있다. 다음 릴리스에 들어갈 변경은 열린 [`develop` → `main` 릴리스 PR](https://github.com/team-study-READY/Crewdy/pulls?q=is%3Apr+is%3Aopen+base%3Amain)에서 본다.
 

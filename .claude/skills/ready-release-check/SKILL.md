@@ -30,7 +30,7 @@ gh pr list --state merged --base develop --limit 200 --json number,title,body,la
 | D | 마이그레이션 | 범위 안 `db/migration` 파일 목록. 머지된 파일 수정 없음(`db-rules.sh`), PR마다 되돌리기 SQL이 적혀 있음 (기술스택 7장), 빈 DB 새 설치 + dev DB 재실행 up to date (ai-rules L3) | 되돌리기 없으면 막음 |
 | E | 배포 보안 | dev에서 `curl -sI`로 CSP 헤더를 **앱(`apps/app`)·공개 사이트(`apps/site`) 주소 각각** 확인 (회고_교훈 2장, D-013), 운영 `/actuator`가 외부에서 막힘, 번들 비밀값 검사 통과, 운영 비밀값(GitHub Secrets·SSM)은 **설정됨 / 미설정**만 확인 (값을 읽지 않음) | 막음 |
 | F | 문서·계약 | 범위 안 Controller·DTO·ErrorCode·STOMP 메시지·푸시·`api.ts`·`types.ts`·`mocks/`가 바뀌었으면 `ready-contract-checker`에 범위를 넘긴다. API·DB·권한이 바뀐 PR에 문서 수정이 같이 있는지 | ❌이면 막음 |
-| G | CodeRabbit 미해결 | 포함 PR마다 아래 GraphQL로 `isResolved: false` 스레드. 수정 / 미룸 / 반영 안 함으로 분류 제안. 격리·익명·보안·데이터 손상이면 막는 항목 | 경우에 따라 |
+| G | CodeRabbit 미해결 | 포함 PR마다 아래 GraphQL로 `isResolved: false` 스레드. 수정 / 미룸 / 반영 안 함으로 분류 제안. 격리·개인정보·보안·데이터 손상이면 막는 항목 | 경우에 따라 |
 | H | 롤백 준비 | 직전 운영 Docker 이미지 태그, 최근 RDS 스냅샷 시각, 출시 전 롤백 리허설 1회 여부 (기술스택 7장) | 첫 출시는 리허설 없으면 막음 |
 
 ```bash
@@ -43,11 +43,11 @@ query($owner:String!,$repo:String!,$n:Int!){repository(owner:$owner,name:$repo){
 
 [verification](../../rules/verification.md) 경계표를 이번 범위에 맞춰 고른다. 최소:
 
-1. 기획안 11장 흐름 중 이번에 바뀐 것: 초대 코드 가입 → 그룹 검색·참여 → 첫 인증 / 익명 수업 질문 / 해산 D-30 안내
+1. 기획안 11장 흐름 중 이번에 바뀐 것: 초대 코드 가입 → 자료 열기 → 퀴즈 만들기 → 풀이 → 오답 복습 / 자료 등록 → 글자 읽기 완료 → 과제 만들기 → 반에 공유 / 질문 → 강사 답변
 2. 학원 B에만 소속된 계정으로 학원 A 경로·A의 id → 404
-3. 학생 계정이 받는 응답 JSON·STOMP 메시지·푸시에 다른 학생의 `accountId`·`membershipId`·실명·연락처 없음
-4. 정원 남은 1자리에 동시 참여 → 1건만 성공
-5. 해산·D-day: 시드는 상대 날짜 (개발규칙 9장). 00:00 KST 경계는 테스트 결과로 확인
+3. 학생 계정이 받는 응답 JSON·STOMP 메시지·푸시에 다른 수강생의 `accountId`·`membershipId`·실명·연락처·점수·풀이·질문 없음
+4. 같은 퀴즈를 동시에 두 번 제출 → 1건만 저장
+5. 과제 마감·D-day: 시드는 상대 날짜 (개발규칙 9장). 00:00 KST 경계는 테스트 결과로 확인
 
 ## 3. 출력
 

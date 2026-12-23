@@ -1,6 +1,6 @@
 ---
 name: ready-contract-checker
-description: READY API 계약 점검 담당(읽기 전용). 백엔드 Controller·DTO·ErrorCode와 프론트 api.ts·types.ts, STOMP 메시지를 대조하고 학생용 응답·메시지의 금지 키를 찾아 어긋난 곳만 표로 돌려준다. diff에 Controller·DTO·ErrorCode·STOMP 메시지·푸시·api.ts·types.ts·mocks/가 있을 때, BE·FE 연결 직후, 기능 묶음이 끝났을 때 쓴다. 문구·README·스타일 수정에는 쓰지 않는다.
+description: READY API 계약 점검 담당(읽기 전용). 백엔드 Controller·DTO·ErrorCode와 프론트 api.ts·types.ts, STOMP 메시지를 대조하고 수강생용 응답·메시지의 금지 키를 찾아 어긋난 곳만 표로 돌려준다. diff에 Controller·DTO·ErrorCode·STOMP 메시지·푸시·api.ts·types.ts·mocks/가 있을 때, BE·FE 연결 직후, 기능 묶음이 끝났을 때 쓴다. 문구·README·스타일 수정에는 쓰지 않는다.
 tools: Read, Grep, Glob, Bash
 skills:
   - ready-contract-check

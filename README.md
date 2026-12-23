@@ -1,6 +1,6 @@
-# READY · 학원 스터디 SaaS (가칭)
+# Crewdy · 성인 대상 학원 AI 학습관리 플랫폼 (팀 READY)
 
-같은 학원 수강생끼리, 연락처 교환 없이, 정해진 기간 동안 공부만 같이 하는 스터디 공간.
+강사가 수업 자료를 올리면 수강생이 원할 때 AI가 요약·카드·맞춤형 퀴즈를 만들고, 강사는 AI로 과제를 내고 과제 결과와 취약 유형을 보며 1:1로 답한다.
 
 > **지금 단계:** 기획·설계 문서와 협업 규칙까지. 앱 코드는 스캐폴딩 전이고, 그 전에 정할 것은 [`decision` 이슈](https://github.com/team-study-READY/Crewdy/issues?q=is%3Aissue+is%3Aopen+label%3Adecision)에 있다. 다음 릴리스에 들어갈 변경은 열린 [`develop` → `main` 릴리스 PR](https://github.com/team-study-READY/Crewdy/pulls?q=is%3Apr+is%3Aopen+base%3Amain)에서 본다.
 
@@ -8,7 +8,8 @@
 | --- | --- |
 | [docs](docs/README.md) | 문서 목차 — [01-overview](docs/01-overview) 개요 · [02-planning](docs/02-planning) 기획 · 03-design 설계(예정) · [04-development](docs/04-development) 개발 규칙·결정·회고 |
 | [frontend](frontend) | pnpm workspace — 앱 `apps/app`(React 19 · TypeScript · Vite · PWA) / 공개 사이트 `apps/site`(Next.js 정적) (D-013) |
-| [backend](backend) | Java 21 · Spring Boot 4 · PostgreSQL · Redis |
+| [backend](backend) | Java 21 · Spring Boot 4 · MySQL · Redis (D-016 🟡) |
+| `ai` (스캐폴딩 때 생성) | Python · FastAPI — PDF 글자 추출, AI 콘텐츠 생성 (D-017 🟡) |
 
 ## 먼저 읽을 문서
 

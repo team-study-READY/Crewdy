@@ -24,7 +24,7 @@ jobs:
         run: |
           re='^(feat|fix|docs|refactor|test|chore|design)(\([a-z0-9,-]+\))?: .+'
           if ! [[ "$TITLE" =~ $re ]]; then
-            echo "::error::PR 제목은 '종류(범위): 요약 (#이슈)' 형식이어야 합니다. 예: feat(be): 종료일 지난 그룹 자동 해산 (#12)"; exit 1
+            echo "::error::PR 제목은 '종류(범위): 요약 (#이슈)' 형식이어야 합니다. 예: feat(be): 퀴즈 제출과 채점 (#12)"; exit 1
           fi
       - name: main에는 develop 릴리스 PR만 (CONTRIBUTING 2-2, D-014)
         if: github.event.pull_request.base.ref == 'main'
@@ -45,7 +45,7 @@ jobs:
           fail=0
           re='^(feat|fix|docs|refactor|test|chore|design)/[0-9]+-[a-z0-9-]+$'
           if ! [[ "$HEAD_REF" =~ $re ]] && [[ "$HEAD_REF" != revert-* ]]; then
-            echo "::error::브랜치 이름은 '종류/이슈번호-영문-요약' 형식이어야 합니다. 예: feat/12-group-auto-close. 현재: $HEAD_REF"; fail=1
+            echo "::error::브랜치 이름은 '종류/이슈번호-영문-요약' 형식이어야 합니다. 예: feat/12-quiz-submit. 현재: $HEAD_REF"; fail=1
           fi
           # HTML 주석 안의 참조는 화면에 안 보이므로 지우고 본다
           if ! printf '%s' "$BODY" | perl -0pe 's/<!--.*?-->//gs' | grep -Eqi '(^|[^A-Za-z0-9_])(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?):?[[:space:]]+#[0-9]+'; then

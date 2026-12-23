@@ -26,14 +26,16 @@ reviews:
         - 비밀값, .env, 실제 개인정보. 예시 번호는 010-0000-0000.
     - path: "backend/**"
       instructions: |
-        - 소속(membership) 확인 없이 경로의 academyId를 쓰는 곳, 요청 본문의 academy_id를 믿는 곳. 다른 학원 자원에 403을 주는 곳(404여야 함). STOMP 구독·전송에 소속·채널 멤버 검사가 없는 곳. (D-011)
-        - 학생 역할 응답 DTO·STOMP 메시지·푸시에 다른 학생의 accountId·membershipId·실명·연락처가 있는 곳. AliasResolver를 moderation 밖에서 부르는 곳.
+        - 소속(membership) 확인 없이 경로의 academyId를 쓰는 곳, 요청 본문의 academy_id를 믿는 곳. 다른 학원 자원에 403을 주는 곳(404여야 함). STOMP 구독·전송에 소속·대화 당사자 검사가 없는 곳. (D-011)
+        - 수강생 역할 응답 DTO·STOMP 메시지·푸시에 다른 수강생의 accountId·membershipId·실명·연락처·점수·풀이·질문이 있는 곳. 당사자나 신고 건이 아닌데 1:1 대화를 읽는 곳.
+        - ai 패키지 밖에서 AI 서버를 부르는 곳, AI로 보내는 값이 허용 목록(기획안 6-1) 밖인 곳(이름·연락처·회원 ID·학원·반 이름·1:1 대화 원문). (D-017, D-025)
+        - 강사용 응답에 수강생이 스스로 만든 콘텐츠·결과가 있는 곳. 강사는 과제 결과만 본다. 질문에 붙인 부분은 예외. (D-021, 기획안 5-2)
         - 다른 도메인의 Entity·Repository·Service 직접 import (api 패키지만 허용).
         - 상태를 바꾸면서 *_history에 기록하지 않는 곳, 이전 값을 덮어쓰는 UPDATE.
         - LocalDateTime.now()·Instant.now() 직접 호출 (Clock 주입).
-        - 멱등 키나 UNIQUE 없이 INSERT하는 쓰기 API, 잠금 없이 세는 정원·방 개수.
+        - 멱등 키나 UNIQUE 없이 INSERT하는 쓰기 API, 잠금 없이 세는 AI 한도·초대 코드 횟수.
         - Controller의 try/catch, 400/409 혼용, 여러 거부 이유를 한 ErrorCode로 뭉친 곳.
-        - 로그에 토큰·비밀번호·실명·연락처·채팅 원문.
+        - 로그에 토큰·비밀번호·실명·연락처·질문·답변 원문·자료 본문.
         - 테스트: 다른 학원 404, 학생 응답 키, 경합, 시간 경계(00:00 KST), 이력 1행이 빠졌는지.
     - path: "backend/src/main/resources/db/migration/**"
       instructions: |
@@ -44,8 +46,12 @@ reviews:
         - features 간 import, shared가 features를 import하는 곳.
         - TanStack Query 키 팩토리를 쓰지 않는 조회, mutation 뒤 수동 재조회, 409 뒤 무효화 누락.
         - VITE_* 에 비밀값. 토큰을 localStorage에 두는 곳.
-        - 되돌릴 수 없는 버튼(강퇴·위임·조기 종료·신고 처리)에 확인창이 없는 곳.
+        - 되돌릴 수 없는 버튼(자료 내리기, 과제 숨김·삭제, 수강 종료, 신고 처리)에 확인창이 없는 곳.
         - "오늘"을 기기 시계로 계산하는 곳 (shared/lib/date.ts 사용).
+    - path: "ai/**"
+      instructions: |
+        - DB에 접속하거나 계정·학원을 아는 코드 (AI 서버는 상태가 없다, D-017). 자료 본문을 로그에 남기는 곳.
+        - 자료를 지시문과 섞어 보내는 곳, Gemini 응답을 형식 검사 없이 돌려주는 곳, 외부 주소의 파일을 받는 곳.
     - path: "docs/**"
       instructions: |
         사실 확인을 한다. 인용한 기획안 장·결정 번호가 실제로 있는가, 다른 문서와 숫자·결정이 어긋나지 않는가.

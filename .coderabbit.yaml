@@ -28,7 +28,7 @@ reviews:
       instructions: |
         - 소속(membership) 확인 없이 경로의 academyId를 쓰는 곳, 요청 본문의 academy_id를 믿는 곳. 다른 학원 자원에 403을 주는 곳(404여야 함). STOMP 구독·전송에 소속·대화 당사자 검사가 없는 곳. (D-011)
         - 수강생 역할 응답 DTO·STOMP 메시지·푸시에 다른 수강생의 accountId·membershipId·실명·연락처·점수·풀이·질문이 있는 곳. 당사자나 신고 건이 아닌데 1:1 대화를 읽는 곳.
-        - ai 패키지 밖에서 AI 서버를 부르는 곳, AI로 보내는 값에 이름·연락처·계정 번호가 있는 곳. (D-017)
+        - ai 패키지 밖에서 AI 서버를 부르는 곳, AI로 보내는 값에 이름·연락처·계정 번호가 있는 곳. (D-017, 🟡 #27 합의 전)
         - 다른 도메인의 Entity·Repository·Service 직접 import (api 패키지만 허용).
         - 상태를 바꾸면서 *_history에 기록하지 않는 곳, 이전 값을 덮어쓰는 UPDATE.
         - LocalDateTime.now()·Instant.now() 직접 호출 (Clock 주입).

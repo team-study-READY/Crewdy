@@ -25,9 +25,9 @@
 | `ready-contract-checker` → `ready-contract-check` | 에이전트 + 스킬 | diff에 Controller·DTO·ErrorCode·STOMP 메시지·푸시·`api.ts`·`types.ts`·`mocks/` | BE ↔ FE (명세가 생기면 명세까지) 대조, 학생 응답·메시지 금지 키 | 없음 |
 | `ready-issue-coder` | 스킬 | "#12 구현해줘", 버그 | 분석 → 계획 → **승인 대기** → 구현 → 검증 → 보고. 버그는 재현 테스트부터 | 코드 |
 | `ready-issue-splitter` | 스킬 (사람이 `/ready-issue-splitter`로만) | 기획안 Must를 이슈로 나눌 때 | BE·FE 짝 이슈 초안, 순서표, 파일 겹침표 | 없음 (초안만) |
-| `ready-release-check` | 스킬 | 마일스톤 릴리스(`develop` → `main` PR, `v*` 태그) 전 | `main`에 없는 `develop` PR, 반쯤 켜진 기능, CI·의존성 경고, 마이그레이션 되돌리기, 배포 보안, 롤백 준비 → Go / 조건부 / No-go, 릴리스 노트·태그 명령 초안 | 없음 (PR·태그는 사람) |
+| `ready-release-check` | 스킬 | 릴리스(`develop` → `main` PR, `v*` 태그) 전 | `main`에 없는 `develop` PR, 반쯤 켜진 기능, CI·의존성 경고, 마이그레이션 되돌리기, 배포 보안, 롤백 준비 → Go / 조건부 / No-go, 릴리스 노트·태그 명령 초안 | 없음 (PR·태그는 사람) |
 
-흐름: `ready-issue-splitter`(초안) → 사람이 이슈 생성 → `ready-issue-coder` → `ready-contract-checker` → `ready-pr-reviewer` → PR(`develop`) → 리뷰어 승인 → Squash 머지(dev 서버) → 마일스톤 끝에 `ready-release-check` → QA Go → `develop` → `main` 릴리스 PR(Merge commit) → DevOps가 `v*` 태그(운영 배포).
+흐름: `ready-issue-splitter`(초안) → 사람이 이슈 생성 → `ready-issue-coder` → `ready-contract-checker` → `ready-pr-reviewer` → PR(`develop`) → 리뷰어 승인 → Squash 머지(dev 서버) → 릴리스 기준(CONTRIBUTING 2-2)이 차면 `ready-release-check` → QA Go → `develop` → `main` 릴리스 PR(Merge commit) → 운영에 배포할 때만 DevOps가 `v*` 태그.
 
 ## 3. 왜 이 다섯인가 — 4팀 사용 기록
 

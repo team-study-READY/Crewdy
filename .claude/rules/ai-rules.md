@@ -53,7 +53,7 @@
 | diff에 Controller·DTO·ErrorCode·STOMP 메시지·푸시·`api.ts`·`types.ts`·`mocks/` | `ready-contract-checker` 에이전트 |
 | L2·L3 PR 직전 (L1 선택) | `ready-pr-reviewer` 에이전트 |
 | 기획안 → 이슈 초안 | `/ready-issue-splitter` (사람이 부를 때만) |
-| 마일스톤 릴리스(`develop` → `main`, `v*` 태그) 전 | `ready-release-check` 스킬 (읽기만, 릴리스 PR·태그는 사람) |
+| 릴리스(`develop` → `main`, `v*` 태그) 전 | `ready-release-check` 스킬 (읽기만, 릴리스 PR·태그는 사람) |
 
 - 에이전트에는 이미 실행한 검증 결과(커밋·명령·결과)를 넘긴다. 에이전트는 다시 돌리지 않는다.
 - 개인 스킬(`~/.claude/skills/`, `CLAUDE.local.md`)은 이 규칙을 덮어쓰지 못한다.
@@ -70,7 +70,7 @@
   - 승인으로 보지 않는 것: "전부 머지", "마무리해줘", "develop과 main 맞춰줘", "릴리스해줘" 같은 포괄 지시, PR이 통과했다는 사실.
   - 승인은 지정한 그 PR 한 번에만 유효하다. 있어도 CI·`ready-release-check`·보호 규칙을 우회하지 않는다(`--admin` 금지).
   - 머지가 필요해 보이면 머지하지 않고 형상관리자(CONTRIBUTING 7장 「현재 형상관리자」)에게 넘긴다: 대상 PR, 포함 범위, 검증 근거.
-- 단순 동기화를 위해 `develop` → `main` 릴리스 PR을 만들거나 머지하지 않는다. 릴리스는 마일스톤 단위다 (CONTRIBUTING 2-2).
+- 단순 동기화를 위해 `develop` → `main` 릴리스 PR을 만들거나 머지하지 않는다. 릴리스는 기획안의 큰 버전이 확정됐거나 주요 흐름 하나가 완성됐을 때만 한다. 급한 수정은 예외다 (D-029, CONTRIBUTING 2-2). 기준이 찼는지는 사람이 판단한다.
 - AI는 PR을 승인(`gh pr review --approve`)하지 않는다.
 
 ## AI는 도구다

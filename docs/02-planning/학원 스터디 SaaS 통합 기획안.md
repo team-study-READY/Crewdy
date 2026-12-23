@@ -505,7 +505,8 @@ Must: MVP에 반드시 포함 / Should: 일정이 되면 / Could: 확장. 아래
 | 수강생 앱 | React Native (또는 PWA로 먼저 검증, 최은정·류다연 안) |
 | 학원·강사 웹 | React |
 | API 서버 | Spring Boot |
-| DB | PostgreSQL |
+| AI 서버 | FastAPI (Spring만 호출, D-017 🟡) |
+| DB | MySQL (D-016 🟡) |
 | 캐시·Pub/Sub | Redis |
 | 파일 | S3 호환 스토리지 (원본 자료) |
 | AI | 외부 LLM API (자료 변환, 맞춤형 문제, 분석 요약, 답변 초안) |
@@ -513,7 +514,7 @@ Must: MVP에 반드시 포함 / Should: 일정이 되면 / Could: 확장. 아래
 | 실시간 | WebSocket (1:1 대화) |
 | 푸시 | FCM |
 
-구체 버전은 [기술스택](../01-overview/기술스택.md)이 원본이다. **기술스택은 아직 v0.3 기준이라 맞춰야 한다.**
+구체 버전은 [기술스택](../01-overview/기술스택.md)이 원본이다. 기술스택 v0.7이 이 문서 v0.4 기준이다.
 
 ### 핵심 기술 과제
 

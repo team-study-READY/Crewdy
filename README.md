@@ -8,7 +8,8 @@
 | --- | --- |
 | [docs](docs/README.md) | 문서 목차 — [01-overview](docs/01-overview) 개요 · [02-planning](docs/02-planning) 기획 · 03-design 설계(예정) · [04-development](docs/04-development) 개발 규칙·결정·회고 |
 | [frontend](frontend) | pnpm workspace — 앱 `apps/app`(React 19 · TypeScript · Vite · PWA) / 공개 사이트 `apps/site`(Next.js 정적) (D-013) |
-| [backend](backend) | Java 21 · Spring Boot 4 · PostgreSQL · Redis |
+| [backend](backend) | Java 21 · Spring Boot 4 · MySQL · Redis (D-016 🟡) |
+| `ai` (스캐폴딩 때 생성) | Python · FastAPI — PDF 글자 추출, AI 콘텐츠 생성 (D-017 🟡) |
 
 ## 먼저 읽을 문서
 

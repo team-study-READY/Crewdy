@@ -55,6 +55,7 @@ PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **P
 
 ## 3. PR
 
+- 작업은 최신 `origin/develop`에서 시작한다. push 직전에 `develop`이 앞서 있으면 작업 브랜치에 머지한 뒤 다시 검증한다. AI의 세부 절차는 [ai-rules](.claude/rules/ai-rules.md) 「작업 시작」.
 - 본문은 템플릿을 채운다. 첫 줄 `Closes #번호` (일부만 끝냈으면 `Refs #번호`).
 - **명세가 바뀌는 변경**(마이그레이션, Controller·DTO, ErrorCode, 상태 전이)은 같은 PR에서 `docs/04-development/` 문서도 고친다.
 - 리뷰어는 코드가 아니라 **동작**을 확인한다: 실패 경로, 권한, 다른 학원, 동시 요청, 시간 경계.
@@ -68,6 +69,8 @@ PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **P
 
 - 문서에 없는 결정이 필요하면 `결정` 이슈 템플릿으로 연다. 선택지·추천·근거를 적는다.
 - 정해지면 [결정기록](docs/04-development/결정기록.md)에 `D-번호` 한 줄을 더하는 PR을 만든다.
+- 그 PR은 **정해진 결정 이슈를 모두 닫는다**(「한 PR은 한 이슈」의 예외). 열린 `decision` 이슈를 훑어 본문에 `Closes #17, closes #19`처럼 번호마다 `closes`를 붙인다. 일부만 정해진 이슈는 `Refs`로 두고, 정해진 항목과 남은 항목을 이슈에 적는다.
+- 결정과 어긋나게 된 다른 문서는 같은 PR에서 고친다. 못 고치면 어긋난 곳을 적은 후속 이슈를 만든다.
 
 ## 5. 기록
 
@@ -82,7 +85,7 @@ PR 제목 형식은 `pr-check`가 검사한다. `develop`은 Squash Merge라 **P
 # gh CLI 로그인 후 레포 루트에서
 python3 - <<'PY'
 import subprocess, yaml
-for l in yaml.safe_load(open('.github/labels.yml')):
+for l in yaml.safe_load(open('.github/labels.yml', encoding='utf-8')):
     subprocess.run(['gh','label','create',l['name'],'--color',l['color'],'--description',l.get('description',''),'--force'])
 PY
 ```

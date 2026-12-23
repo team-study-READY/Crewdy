@@ -41,7 +41,8 @@
 
 ## 깃
 
-- 사용자가 시킬 때만 커밋·push·PR을 한다. `develop`·`main`에 직접 커밋·push하지 않는다. force push 금지.
+- **파일을 고치기 전에** `git fetch origin`으로 최신 `develop`을 받고, 새 작업이면 거기서 새 브랜치를 만들어 시작한다. push 직전에 다시 확인한다 (ai-rules 「작업 시작」).
+- 사용자가 시킬 때만 커밋·push·PR을 한다(작업 브랜치에 `develop`을 합치는 머지 커밋은 예외, ai-rules 「작업 시작」). `develop`·`main`에 직접 커밋·push하지 않는다. force push 금지.
 - 작업 브랜치는 `develop`에서 따고 PR도 `develop`으로. `main`은 `develop` → `main` 릴리스 PR만 (CONTRIBUTING 2-2, D-014).
 - `main` 대상 PR은 사용자가 PR 번호를 지정해 지시하기 전에는 머지하지 않는다. PR 승인도 하지 않는다 (ai-rules 「main 머지와 승인」, D-015). 형상관리자는 CONTRIBUTING 7장.
 - 커밋·PR 본문에 `Co-authored-by: Claude`나 "Generated with Claude Code"를 넣지 않는다 (AI는 도구, 책임은 사람, pr-check가 막는다).
